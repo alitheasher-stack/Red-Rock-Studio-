@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="rr_splash_bg">#FF0C1120</color>
+    <color name="rr_grey_bg">#FF1E2329</color>
+    <color name="rr_vermilion">#FFCE240D</color>
+    <color name="rr_slate">#FF254450</color>
+    <color name="rr_slate_dark">#FF1A313A</color>
+    <color name="rr_cream">#FFF6F4F0</color>
+    <color name="rr_gold">#FFF59E0B</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

@@ -1,0 +1,3786 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Red Rock Amazon A+ Content Creation Tool — Golden 2% | Creator: Asher Noah (@Asher.ai)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts for High-Art Publishing & Editorial Rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+  <!-- Open-Source Document & Export Engines (All guarded at runtime so slow/blocked CDNs never crash startup) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              obsidian: '#07080A',
+              obsidianCard: '#0E1015',
+              obsidianBorder: '#1E232E',
+              redrock: '#C82814',
+              redrockBright: '#EE310F',
+              canyon: '#6E1308',
+              slateRock: '#436270',
+              slateDark: '#2A414D',
+              goldAccent: '#F59E0B'
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+              cinzel: ['Cinzel', 'serif'],
+              brand: ['Montserrat', 'sans-serif']
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #07080A;
+      color: #F3F4F6;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0D11;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #252B38;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C82814;
+    }
+
+    .studio-bg {
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(200, 40, 20, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(67, 98, 112, 0.16), transparent 38%),
+        linear-gradient(to bottom, #07080A, #090B0F);
+    }
+
+    .glass-panel {
+      background: rgba(14, 16, 21, 0.90);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Native Overlay File Input Pattern — 100% genuine browser click inside sandboxed iframes */
+    .native-dropzone {
+      position: relative;
+      transition: all 0.18s ease;
+    }
+    .native-file-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 20;
+      display: block;
+    }
+    .dropzone-active {
+      border-color: #EE310F !important;
+      background-color: rgba(238, 49, 15, 0.13) !important;
+      box-shadow: 0 0 0 3px rgba(238, 49, 15, 0.25);
+    }
+
+    .aplus-canvas-preview {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .waterfall-stack canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0;
+      padding: 0;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(200, 40, 20, 0.35); }
+      50% { box-shadow: 0 0 22px 3px rgba(238, 49, 15, 0.55); }
+    }
+    .btn-redrock-glow {
+      animation: pulseGlow 3.2s infinite;
+    }
+  </style>
+</head>
+<body class="studio-bg min-h-screen flex flex-col selection:bg-redrockBright selection:text-white">
+
+  <!-- Toast Notification Container (No alert() or confirm() used anywhere) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-md pointer-events-none"></div>
+
+  <!-- =====================================================================
+       TOP STUDIO HEADER — RED ROCK BOOK WRITERS & CREATOR: ASHER NOAH
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#07080A]/95 backdrop-blur-xl">
+    <div class="max-w-[1640px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+
+      <!-- Brand Emblem + Wordmark -->
+      <div class="flex items-center gap-3.5">
+        <div class="relative flex items-center gap-3.5 bg-black/85 border border-white/10 rounded-2xl px-3.5 py-2 shadow-lg">
+          <!-- Exact Vector Recreation of Attached Red Rock Book Writers Logo -->
+          <div class="w-14 h-16 flex-shrink-0 flex items-center justify-center">
+            <svg id="redRockSvgLogo" viewBox="0 0 300 340" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="rrFrameGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#D92911"/>
+                  <stop offset="58%" stop-color="#C82814"/>
+                  <stop offset="100%" stop-color="#8A1609"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="300" height="340" rx="22" fill="#030304"/>
+              <rect x="34" y="14" width="232" height="222" rx="56" fill="url(#rrFrameGrad)"/>
+              <rect x="54" y="34" width="192" height="182" rx="40" fill="#030304"/>
+
+              <clipPath id="rrInnerClip">
+                <rect x="54" y="34" width="192" height="182" rx="39"/>
+              </clipPath>
+
+              <g clip-path="url(#rrInnerClip)">
+                <!-- Desert Red Rock Mesa Monument -->
+                <path d="M 80 144 Q 100 135 103 108 L 105 79 Q 106 67 118 67 L 146 67 L 146 196 L 80 144 Z" fill="#EE310F"/>
+                <path d="M 115 82 L 129 82 L 129 148 L 115 135 Z" fill="#6B1208"/>
+                <path d="M 143 60 L 152 53 L 152 166 L 143 153 Z" fill="#6B1208"/>
+                <path d="M 152 51 L 172 51 L 172 198 L 146 198 L 146 62 Q 147 51 152 51 Z" fill="#F03511"/>
+                <path d="M 172 51 L 182 51 Q 192 51 194 65 L 196 100 L 213 100 L 214 115 Q 216 133 230 141 L 172 195 Z" fill="#6E1308"/>
+                <path d="M 181 103 Q 188 106 189 114 L 189 144 L 181 133 Z" fill="#EE310F"/>
+
+                <!-- Open Slate-Teal Book Pages & Deep Crimson Base -->
+                <path d="M 46 135 Q 112 145 150 205 Q 188 145 254 135 L 254 225 L 46 225 Z" fill="#030304"/>
+                <path d="M 48 143 Q 110 153 147 207 L 143 212 Q 104 166 48 159 Z" fill="#436270"/>
+                <path d="M 252 143 Q 190 153 153 207 L 157 212 Q 196 166 252 159 Z" fill="#436270"/>
+                <path d="M 48 168 Q 102 176 140 214 L 132 218 Q 95 190 48 186 Z" fill="#2A414D"/>
+                <path d="M 252 168 Q 198 176 160 214 L 168 218 Q 205 190 252 186 Z" fill="#2A414D"/>
+                <path d="M 48 195 Q 92 199 124 218 L 48 218 Z" fill="#6E140A"/>
+                <path d="M 252 195 Q 208 199 176 218 L 252 218 Z" fill="#6E140A"/>
+              </g>
+
+              <rect x="44" y="24" width="212" height="202" rx="48" fill="none" stroke="url(#rrFrameGrad)" stroke-width="19"/>
+              <text x="150" y="287" text-anchor="middle" fill="#436270" font-family="Montserrat, Inter, sans-serif" font-weight="900" font-size="44" letter-spacing="1.5">RED ROCK</text>
+              <text x="150" y="322" text-anchor="middle" fill="#EE310F" font-family="Montserrat, Inter, sans-serif" font-weight="800" font-size="23.5" letter-spacing="4.2">BOOK WRITERS</text>
+            </svg>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-brand font-black tracking-wider text-base sm:text-lg text-white">RED ROCK <span class="text-redrockBright">AMAZON A+</span></span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest bg-amber-500/15 text-amber-400 border border-amber-500/30">Golden 2% Studio</span>
+            </div>
+            <p class="text-xs text-gray-400">Red Rock Amazon A+ Content Creation Tool</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Creator Attribution Pill + Primary Quick Actions -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#141820] to-[#191316] border border-redrockBright/35 shadow-inner">
+          <span class="w-2.5 h-2.5 rounded-full bg-redrockBright animate-pulse"></span>
+          <div class="text-xs">
+            <span class="text-gray-400">Creator:</span>
+            <span class="font-bold text-white ml-1">Asher Noah</span>
+            <span class="text-redrockBright font-semibold ml-1">(@Asher.ai)</span>
+          </div>
+        </div>
+
+        <button id="clearNewBookBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-gray-200 flex items-center gap-1.5 transition">
+          <svg class="w-4 h-4 text-redrockBright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          <span>Clear / New Client Book</span>
+        </button>
+
+        <button id="loadDemoBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slateRock/25 hover:bg-slateRock/45 border border-slateRock/50 text-xs font-semibold text-gray-100 flex items-center gap-1.5 transition">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <span>Load Demo Book</span>
+        </button>
+
+        <button id="exportZipTopBtn" type="button" class="btn-redrock-glow px-4 py-2.5 rounded-xl bg-gradient-to-r from-redrockBright to-[#A81D0C] hover:brightness-110 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-lg transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/></svg>
+          <span>Download .ZIP (7 JPEGs + Showcase PDF)</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN WORKSPACE GRID
+       ===================================================================== -->
+  <main class="flex-1 max-w-[1640px] w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- ===================================================================
+         LEFT STUDIO UPLOAD & CONTROL PANEL (100% NATIVE FILE OVERLAYS)
+         =================================================================== -->
+    <aside class="lg:col-span-4 xl:col-span-4 space-y-5">
+
+      <!-- Engine Overview Card -->
+      <div class="glass-panel rounded-2xl p-4 border-l-4 border-l-redrockBright">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-redrockBright">Standard KDP 5-Module Engine (970px)</span>
+          <span class="text-[11px] text-emerald-400 font-semibold flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Native Upload Ready
+          </span>
+        </div>
+        <p class="text-xs text-gray-300 mt-1.5 leading-relaxed">
+          Click or drag files directly onto any upload card below. Every upload immediately updates all <strong>5 KDP A+ Modules (7 Retina RGB JPEGs)</strong> and your <strong>Executive Showcase PDF</strong>.
+        </p>
+      </div>
+
+      <!-- STEP 1: BOOK COVER UPLOAD & COLOR DNA -->
+      <section class="glass-panel rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-redrockBright/20 border border-redrockBright/40 text-redrockBright text-xs font-black flex items-center justify-center">1</span>
+            <h2 class="text-sm font-bold text-white tracking-wide">Upload Book Cover</h2>
+          </div>
+          <span id="coverStatusBadge" class="text-[11px] px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 font-medium">Demo Cover Active</span>
+        </div>
+
+        <!-- Genuine Native Overlay File Dropzone (No JS .click() required) -->
+        <div id="coverDropzone" class="native-dropzone border-2 border-dashed border-white/20 hover:border-redrockBright rounded-xl p-4 bg-black/35">
+          <input
+            type="file"
+            id="coverInput"
+            accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp"
+            title="Click or drop Book Cover image here"
+            class="native-file-overlay"
+          />
+          <div class="flex items-center gap-4 pointer-events-none">
+            <div class="w-20 h-28 rounded-lg bg-[#141821] border border-white/15 flex items-center justify-center overflow-hidden flex-shrink-0 shadow-md">
+              <canvas id="coverPreviewCanvas" width="160" height="224" class="w-full h-full object-cover"></canvas>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-redrockBright text-white text-[11px] font-bold mb-1.5 shadow">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1M12 12V4m0 0L8 8m4-4l4 4"/></svg>
+                <span>Browse or Drop Cover Image</span>
+              </div>
+              <p id="coverFileName" class="text-xs font-semibold text-white truncate">Click anywhere here to select .JPG / .PNG / .WEBP</p>
+              <p id="coverMetaInfo" class="text-[11px] text-gray-400 mt-0.5">Extracts 5-swatch Color DNA &amp; 3D hardcover lighting</p>
+              <div class="mt-2.5 flex items-center gap-2">
+                <span class="text-[10px] uppercase tracking-wider text-gray-400">Color DNA:</span>
+                <div id="paletteSwatches" class="flex items-center gap-1.5"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Cover Action Row (Outside overlay so it never blocks native file input) -->
+        <div class="flex items-center justify-between text-[11px] text-gray-400 px-1">
+          <span>Supports Front Cover RGB/CMYK JPG, PNG, WEBP</span>
+          <button id="removeCoverBtn" type="button" class="text-gray-400 hover:text-redrockBright underline transition">Reset Cover</button>
+        </div>
+
+        <!-- Book Metadata & Blueprint Selector -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-white/10">
+          <div>
+            <label for="bookTitleInput" class="block text-[11px] text-gray-400 mb-1">Book Title</label>
+            <input id="bookTitleInput" type="text" placeholder="e.g. Echoes of the Red Mesa" class="w-full rounded-xl bg-black/55 border border-white/15 px-3 py-2 text-xs text-white focus:outline-none focus:border-redrockBright" />
+          </div>
+          <div>
+            <label for="authorNameInput" class="block text-[11px] text-gray-400 mb-1">Author Name</label>
+            <input id="authorNameInput" type="text" placeholder="e.g. Victoria Vance" class="w-full rounded-xl bg-black/55 border border-white/15 px-3 py-2 text-xs text-white focus:outline-none focus:border-redrockBright" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="bookSubtitleInput" class="block text-[11px] text-gray-400 mb-1">Subtitle / Editorial Hook Line (Optional)</label>
+            <input id="bookSubtitleInput" type="text" placeholder="e.g. Where Canyon Silence Hides a Century of Buried Secrets" class="w-full rounded-xl bg-black/55 border border-white/15 px-3 py-2 text-xs text-white focus:outline-none focus:border-redrockBright" />
+          </div>
+          <div>
+            <label for="blueprintSelect" class="block text-[11px] text-gray-400 mb-1">Genre Module Blueprint</label>
+            <select id="blueprintSelect" class="w-full rounded-xl bg-black/55 border border-white/15 px-3 py-2 text-xs text-white focus:outline-none focus:border-redrockBright">
+              <option value="fiction">Fiction &amp; Series</option>
+              <option value="nonfiction">Non-Fiction &amp; Guides</option>
+              <option value="illustrated">Illustrated, Children's, Cookbooks &amp; Gift Books</option>
+            </select>
+          </div>
+          <div>
+            <label for="trimSizeSelect" class="block text-[11px] text-gray-400 mb-1">Amazon KDP Trim</label>
+            <select id="trimSizeSelect" class="w-full rounded-xl bg-black/55 border border-white/15 px-3 py-2 text-xs text-white focus:outline-none focus:border-redrockBright">
+              <option value="6 x 9 in (Trade Standard)">6" × 9" (US Trade)</option>
+              <option value="5.5 x 8.5 in (Digest)">5.5" × 8.5" (Digest)</option>
+              <option value="8.5 x 8.5 in (Illustrated Square)">8.5" × 8.5" (Square Gift)</option>
+              <option value="8.5 x 11 in (Deluxe Hardcover)">8.5" × 11" (Deluxe)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: MANUSCRIPT UPLOAD (.DOCX, .PDF, .TXT, .MD) + PASTE FALLBACK -->
+      <section class="glass-panel rounded-2xl p-5 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-redrockBright/20 border border-redrockBright/40 text-redrockBright text-xs font-black flex items-center justify-center">2</span>
+            <h2 class="text-sm font-bold text-white tracking-wide">Upload Manuscript</h2>
+          </div>
+          <span id="manuscriptStatusBadge" class="text-[11px] px-2.5 py-0.5 rounded-md bg-white/10 text-gray-300 font-medium">.DOCX • .PDF • .TXT</span>
+        </div>
+
+        <!-- Genuine Native Overlay File Input for Manuscript -->
+        <div id="manuscriptDropzone" class="native-dropzone border-2 border-dashed border-white/20 hover:border-redrockBright rounded-xl p-4 bg-black/35">
+          <input
+            type="file"
+            id="manuscriptInput"
+            accept=".txt,.md,.docx,.pdf,.rtf,.csv,.html,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            title="Click or drop Manuscript file here"
+            class="native-file-overlay"
+          />
+          <div class="flex items-center gap-3.5 pointer-events-none">
+            <div class="w-12 h-12 rounded-xl bg-slateRock/25 border border-slateRock/50 flex items-center justify-center flex-shrink-0 text-sky-300">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slateRock text-white text-[11px] font-bold mb-1">
+                <span>Browse or Drop Manuscript (.DOCX / .PDF / .TXT)</span>
+              </div>
+              <p id="manuscriptFileName" class="text-xs font-semibold text-white truncate">Click anywhere here to upload manuscript</p>
+              <p class="text-[11px] text-gray-400 mt-0.5">Extracts interior spread pages, pull-quotes, word count &amp; spine width</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Separate Secondary Action Row for Paste Manuscript Text Fallback -->
+        <div class="flex items-center justify-between text-[11px] pt-0.5">
+          <button id="togglePasteManuscriptBtn" type="button" class="text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            <span>Or Paste Manuscript Text Directly</span>
+          </button>
+          <span id="manuscriptParseNote" class="text-gray-400">Local client-side parser</span>
+        </div>
+
+        <!-- Collapsible Direct Paste Manuscript Box (Instant Fallback) -->
+        <div id="pasteManuscriptDrawer" class="hidden space-y-2 pt-1">
+          <textarea id="pasteManuscriptTextarea" rows="4" placeholder="Paste chapters, opening pages, or full manuscript text here..." class="w-full rounded-xl bg-black/60 border border-amber-500/30 p-3 text-xs text-gray-100 placeholder-gray-500 focus:outline-none focus:border-amber-400 leading-relaxed"></textarea>
+          <button id="applyPastedManuscriptBtn" type="button" class="w-full py-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold transition">
+            Apply Pasted Manuscript to All 5 Modules
+          </button>
+        </div>
+
+        <!-- Extracted Manuscript Telemetry Bar -->
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <div class="rounded-xl bg-black/45 border border-white/10 px-3 py-2">
+            <div class="text-[10px] text-gray-400 uppercase">Words</div>
+            <div id="metricWords" class="text-xs font-bold text-white">78,450</div>
+          </div>
+          <div class="rounded-xl bg-black/45 border border-white/10 px-3 py-2">
+            <div class="text-[10px] text-gray-400 uppercase">Est. Pages</div>
+            <div id="metricPages" class="text-xs font-bold text-white">308 pp</div>
+          </div>
+          <div class="rounded-xl bg-black/45 border border-white/10 px-3 py-2">
+            <div class="text-[10px] text-gray-400 uppercase">3D Spine</div>
+            <div id="metricSpine" class="text-xs font-bold text-amber-400">0.77"</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3: BOOK SUMMARY / SYNOPSIS -->
+      <section class="glass-panel rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-redrockBright/20 border border-redrockBright/40 text-redrockBright text-xs font-black flex items-center justify-center">3</span>
+            <h2 class="text-sm font-bold text-white tracking-wide">Book Summary / Blurb</h2>
+          </div>
+          <!-- Mini Native Overlay Button for Summary .TXT upload -->
+          <div class="native-dropzone inline-flex items-center px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] text-sky-300 font-semibold">
+            <input type="file" id="summaryFileInput" accept=".txt,.md,text/plain" class="native-file-overlay" title="Upload Summary .TXT" />
+            <span class="pointer-events-none">+ Upload .TXT</span>
+          </div>
+        </div>
+
+        <textarea id="bookSummaryInput" rows="4" placeholder="Paste the book summary, back-cover blurb, or editorial synopsis here..." class="w-full rounded-xl bg-black/55 border border-white/15 p-3 text-xs text-gray-100 placeholder-gray-500 focus:outline-none focus:border-redrockBright leading-relaxed"></textarea>
+      </section>
+
+      <!-- STEP 4: 3 MANUSCRIPT ILLUSTRATIONS (ALWAYS ACCESSIBLE + AUTO-ACTIVATES ILLUSTRATION MODE) -->
+      <section class="glass-panel rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-400 text-xs font-black flex items-center justify-center">4</span>
+            <div>
+              <h2 class="text-sm font-bold text-white tracking-wide">3 Manuscript Illustrations</h2>
+              <p class="text-[11px] text-gray-400">Auto-activates Illustration Mode when any image is uploaded</p>
+            </div>
+          </div>
+
+          <!-- Toggle Switch -->
+          <button id="illustrationToggleBtn" type="button" role="switch" aria-checked="false" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-gray-700 transition-colors duration-200 focus:outline-none" title="Toggle Illustration-Based Book Mode">
+            <span id="illustrationToggleKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 translate-x-0"></span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between text-[11px] px-1">
+          <span id="illusModeStatusText" class="text-gray-400">Illustration Mode: <strong class="text-gray-200">OFF</strong> (Upload below or toggle ON)</span>
+          <button id="clearIllustrationsBtn" type="button" class="text-gray-400 hover:text-amber-400 underline">Clear 3 Slots</button>
+        </div>
+
+        <!-- All 3 Illustration Upload Slots Always Readily Accessible with Native File Overlays -->
+        <div id="illustrationsDrawer" class="grid grid-cols-3 gap-2.5">
+          <!-- Illustration Slot 1 -->
+          <div class="space-y-1.5">
+            <div id="illusDrop0" class="native-dropzone aspect-square rounded-xl border-2 border-dashed border-white/20 hover:border-amber-400 bg-black/45 overflow-hidden flex flex-col items-center justify-center">
+              <input type="file" id="illusInput0" data-illus-index="0" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp" class="illus-file-input native-file-overlay" title="Upload Manuscript Illustration 1" />
+              <canvas id="illusPreview0" width="240" height="240" class="hidden w-full h-full object-cover pointer-events-none"></canvas>
+              <div id="illusEmpty0" class="text-center p-2 pointer-events-none">
+                <span class="inline-block px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">ART #1</span>
+                <p class="text-[10px] text-gray-300 font-medium mt-1">Click / Drop</p>
+              </div>
+            </div>
+            <input id="illusCaption0" type="text" placeholder="Art #1 Caption" class="w-full rounded-lg bg-black/55 border border-white/15 px-2 py-1.5 text-[10px] text-white focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <!-- Illustration Slot 2 -->
+          <div class="space-y-1.5">
+            <div id="illusDrop1" class="native-dropzone aspect-square rounded-xl border-2 border-dashed border-white/20 hover:border-amber-400 bg-black/45 overflow-hidden flex flex-col items-center justify-center">
+              <input type="file" id="illusInput1" data-illus-index="1" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp" class="illus-file-input native-file-overlay" title="Upload Manuscript Illustration 2" />
+              <canvas id="illusPreview1" width="240" height="240" class="hidden w-full h-full object-cover pointer-events-none"></canvas>
+              <div id="illusEmpty1" class="text-center p-2 pointer-events-none">
+                <span class="inline-block px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">ART #2</span>
+                <p class="text-[10px] text-gray-300 font-medium mt-1">Click / Drop</p>
+              </div>
+            </div>
+            <input id="illusCaption1" type="text" placeholder="Art #2 Caption" class="w-full rounded-lg bg-black/55 border border-white/15 px-2 py-1.5 text-[10px] text-white focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <!-- Illustration Slot 3 -->
+          <div class="space-y-1.5">
+            <div id="illusDrop2" class="native-dropzone aspect-square rounded-xl border-2 border-dashed border-white/20 hover:border-amber-400 bg-black/45 overflow-hidden flex flex-col items-center justify-center">
+              <input type="file" id="illusInput2" data-illus-index="2" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp" class="illus-file-input native-file-overlay" title="Upload Manuscript Illustration 3" />
+              <canvas id="illusPreview2" width="240" height="240" class="hidden w-full h-full object-cover pointer-events-none"></canvas>
+              <div id="illusEmpty2" class="text-center p-2 pointer-events-none">
+                <span class="inline-block px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">ART #3</span>
+                <p class="text-[10px] text-gray-300 font-medium mt-1">Click / Drop</p>
+              </div>
+            </div>
+            <input id="illusCaption2" type="text" placeholder="Art #3 Caption" class="w-full rounded-lg bg-black/55 border border-white/15 px-2 py-1.5 text-[10px] text-white focus:outline-none focus:border-amber-400" />
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 5: GOLDEN 2% ART DIRECTION THEME & GENERATE CTA -->
+      <section class="glass-panel rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white tracking-wide">Golden 2% Visual Art Direction</h2>
+          <span class="text-[10px] uppercase tracking-wider text-amber-400 font-semibold">Instant Re-Render</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2" id="styleThemeGroup">
+          <button type="button" data-theme="chameleon" class="theme-card text-left px-3.5 py-2.5 rounded-xl border border-redrockBright bg-redrockBright/15 transition flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-white">1. Cover-Chameleon Color DNA Match</div>
+              <div class="text-[10px] text-gray-300">Samples cover hues across seamless 970×600 banners &amp; cards</div>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-redrockBright text-white font-bold">Active</span>
+          </button>
+
+          <button type="button" data-theme="obsidian" class="theme-card text-left px-3.5 py-2.5 rounded-xl border border-white/10 bg-black/40 hover:border-white/30 transition flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-white">2. Obsidian &amp; Gold Foil Prestige (Fourth Wing Mood)</div>
+              <div class="text-[10px] text-gray-400">Deep volcanic obsidian, metallic gold accents &amp; dramatic lighting</div>
+            </div>
+          </button>
+
+          <button type="button" data-theme="editorial" class="theme-card text-left px-3.5 py-2.5 rounded-xl border border-white/10 bg-black/40 hover:border-white/30 transition flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-white">3. Archival Cream &amp; Literary Spread (Charlie Mackesy Mood)</div>
+              <div class="text-[10px] text-gray-400">Warm museum paper stock showcasing interior prose &amp; art plates</div>
+            </div>
+          </button>
+
+          <button type="button" data-theme="blueprint" class="theme-card text-left px-3.5 py-2.5 rounded-xl border border-white/10 bg-black/40 hover:border-white/30 transition flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-white">4. Executive Authority Slate (Non-Fiction &amp; Guides)</div>
+              <div class="text-[10px] text-gray-400">Architectural slate-navy grid, crisp frameworks &amp; credibility specs</div>
+            </div>
+          </button>
+        </div>
+
+        <button id="generateSuiteBtn" type="button" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-redrockBright via-[#D9260E] to-amber-600 hover:brightness-110 text-white font-black text-sm tracking-wide shadow-xl flex items-center justify-center gap-2.5 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+          <span>Synthesize &amp; Refresh All 5 KDP Modules</span>
+        </button>
+
+        <!-- 4-Rule KDP Rejection Shield -->
+        <div class="rounded-xl bg-emerald-950/40 border border-emerald-500/30 p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-emerald-300 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              4-Rule KDP Rejection Shield Active
+            </span>
+            <span id="complianceCleanedCount" class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 font-semibold">100% KDP Compliant</span>
+          </div>
+          <p class="text-[10px] text-emerald-200/80 leading-relaxed">
+            Auto-filters star ratings/customer reviews, comp titles, pricing/promo triggers (<em>free, new, latest, discounted, #1 bestseller, buy now</em>), and external URLs. Stamps <strong>25% opacity bottom-left Asher Noah imprint</strong> on every JPEG &amp; PDF page.
+          </p>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- ===================================================================
+         RIGHT MAIN VIEWPORT — LIVE 5-MODULE AMAZON KDP PAGE & INSPECTOR
+         =================================================================== -->
+    <section class="lg:col-span-8 xl:col-span-8 flex flex-col gap-5">
+
+      <!-- Top Studio Mode Bar & Direct Export Buttons -->
+      <div class="glass-panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex rounded-xl bg-black/65 p-1 border border-white/10">
+          <button id="tabAmazonSim" type="button" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-redrockBright text-white shadow transition">
+            Live 5-Module Amazon KDP Page
+          </button>
+          <button id="tabInspector" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition">
+            Edit Copy, Download Individual JPEGs &amp; Alt-Text
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="downloadPdfOnlyBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-gray-200 flex items-center gap-1.5 transition">
+            <svg class="w-4 h-4 text-redrockBright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            <span>Download Showcase PDF</span>
+          </button>
+
+          <button id="exportZipMainBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-lg transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/></svg>
+            <span>Download Complete .ZIP Package</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           VIEW 1: LIVE AMAZON KDP "FROM THE PUBLISHER" 5-MODULE SIMULATION
+           ================================================================= -->
+      <div id="viewAmazonSim" class="rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-white text-gray-900">
+        <!-- Simulated Amazon KDP Header Strip -->
+        <div class="bg-[#131921] text-white px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-3">
+            <span class="font-black tracking-tight text-sm text-white">amazon<span class="text-[#FF9900]">.com</span> <span class="font-normal text-gray-400 text-[11px]">| Standard KDP A+ Content (5 Modules • 970px Width • 2x Retina)</span></span>
+          </div>
+          <div class="flex items-center gap-2 text-[11px]">
+            <span id="simBlueprintBadge" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Fiction &amp; Series Blueprint</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">7 RGB JPEGs Ready</span>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-8 bg-white">
+          <div class="max-w-[970px] mx-auto">
+            <div class="border-b border-gray-200 pb-2 mb-5 flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg sm:text-xl font-bold text-[#0F1111]">From the publisher</h3>
+              <span class="text-[11px] text-gray-500 font-medium">Red Rock Book Writers • Creator: Asher Noah (@Asher.ai)</span>
+            </div>
+
+            <!-- MODULES 1 & 2: CHAINED SEAMLESS 970x600 WATERFALL BANNERS -->
+            <div class="mb-7 rounded-sm overflow-hidden shadow-sm border border-gray-200">
+              <div class="bg-[#0F1111] text-[11px] text-amber-300 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+                <span><strong>MODULES 1 &amp; 2 OF 5:</strong> Chained Seamless 970×600 Hero + 3D Open-Book Interior Spread</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-dl-canvas="canvasMod01" data-dl-name="01_KDP_Mod1_Seamless_Hero_970x600.jpg" class="quick-dl-btn px-2 py-0.5 rounded bg-white/10 hover:bg-redrockBright text-white text-[10px] font-semibold transition">↓ JPEG #1</button>
+                  <button type="button" data-dl-canvas="canvasMod02" data-dl-name="02_KDP_Mod2_Seamless_Interior_Spread_970x600.jpg" class="quick-dl-btn px-2 py-0.5 rounded bg-white/10 hover:bg-redrockBright text-white text-[10px] font-semibold transition">↓ JPEG #2</button>
+                </div>
+              </div>
+              <div class="waterfall-stack">
+                <canvas id="canvasMod01" width="1940" height="1200" class="aplus-canvas-preview"></canvas>
+                <canvas id="canvasMod02" width="1940" height="1200" class="aplus-canvas-preview"></canvas>
+              </div>
+            </div>
+
+            <!-- MODULE 3 OF 5: STANDARD THREE IMAGES & TEXT (3 x 300x300) -->
+            <div class="mb-8 pb-6 border-b border-gray-200">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-3 flex flex-wrap items-center justify-between gap-2">
+                <span>KDP MODULE 3 OF 5 • Standard Three Images &amp; Text (3 × 300 × 300 px)</span>
+                <span id="mod3ModeTag" class="text-redrock">Story &amp; World Spotlights</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="flex flex-col">
+                  <div class="relative group border border-gray-200 rounded-sm overflow-hidden mb-3 bg-gray-50">
+                    <canvas id="canvasMod03A" width="600" height="600" class="aplus-canvas-preview"></canvas>
+                    <button type="button" data-dl-canvas="canvasMod03A" data-dl-name="03_KDP_Mod3_Spotlight_1_300x300.jpg" class="quick-dl-btn absolute top-2 right-2 px-2 py-1 rounded bg-black/75 hover:bg-redrockBright text-white text-[10px] font-bold">↓ JPEG #3</button>
+                  </div>
+                  <h4 id="simColTitle0" class="font-bold text-base text-[#0F1111] mb-1.5"></h4>
+                  <p id="simColBody0" class="text-xs sm:text-[13px] text-[#333333] leading-relaxed"></p>
+                </div>
+
+                <div class="flex flex-col">
+                  <div class="relative group border border-gray-200 rounded-sm overflow-hidden mb-3 bg-gray-50">
+                    <canvas id="canvasMod03B" width="600" height="600" class="aplus-canvas-preview"></canvas>
+                    <button type="button" data-dl-canvas="canvasMod03B" data-dl-name="04_KDP_Mod3_Spotlight_2_300x300.jpg" class="quick-dl-btn absolute top-2 right-2 px-2 py-1 rounded bg-black/75 hover:bg-redrockBright text-white text-[10px] font-bold">↓ JPEG #4</button>
+                  </div>
+                  <h4 id="simColTitle1" class="font-bold text-base text-[#0F1111] mb-1.5"></h4>
+                  <p id="simColBody1" class="text-xs sm:text-[13px] text-[#333333] leading-relaxed"></p>
+                </div>
+
+                <div class="flex flex-col">
+                  <div class="relative group border border-gray-200 rounded-sm overflow-hidden mb-3 bg-gray-50">
+                    <canvas id="canvasMod03C" width="600" height="600" class="aplus-canvas-preview"></canvas>
+                    <button type="button" data-dl-canvas="canvasMod03C" data-dl-name="05_KDP_Mod3_Spotlight_3_300x300.jpg" class="quick-dl-btn absolute top-2 right-2 px-2 py-1 rounded bg-black/75 hover:bg-redrockBright text-white text-[10px] font-bold">↓ JPEG #5</button>
+                  </div>
+                  <h4 id="simColTitle2" class="font-bold text-base text-[#0F1111] mb-1.5"></h4>
+                  <p id="simColBody2" class="text-xs sm:text-[13px] text-[#333333] leading-relaxed"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- MODULE 4 OF 5: STANDARD SINGLE LEFT IMAGE & TECHNICAL SPECS (300x300 + Copy) -->
+            <div class="mb-8 pb-6 border-b border-gray-200">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-3 flex flex-wrap items-center justify-between gap-2">
+                <span>KDP MODULE 4 OF 5 • Standard Single Left Image &amp; Specs (300 × 300 px + Copy)</span>
+                <span id="mod4ModeTag" class="text-redrock">Print &amp; Kindle Edition Specs</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div class="md:col-span-4 relative border border-gray-200 rounded-sm overflow-hidden bg-gray-50">
+                  <canvas id="canvasMod04" width="600" height="600" class="aplus-canvas-preview"></canvas>
+                  <button type="button" data-dl-canvas="canvasMod04" data-dl-name="06_KDP_Mod4_Edition_Specs_300x300.jpg" class="quick-dl-btn absolute top-2 right-2 px-2 py-1 rounded bg-black/75 hover:bg-redrockBright text-white text-[10px] font-bold">↓ JPEG #6</button>
+                </div>
+                <div class="md:col-span-8 space-y-3">
+                  <h4 id="simMod4Title" class="text-lg font-bold text-[#0F1111]"></h4>
+                  <p id="simMod4Body" class="text-[13px] sm:text-sm text-[#333333] leading-relaxed"></p>
+                  <div class="bg-[#F7F8FA] border border-gray-200 rounded-md p-3.5">
+                    <div class="text-xs font-bold text-[#0F1111] uppercase tracking-wide mb-2">Edition Highlights &amp; Physical Print Specifications</div>
+                    <ul id="simMod4Bullets" class="space-y-1.5 text-xs sm:text-[13px] text-[#333333] list-disc pl-4"></ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- MODULE 5 OF 5: STANDARD IMAGE & LIGHT TEXT OVERLAY CLOSING BANNER (970x300) -->
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-2 flex flex-wrap items-center justify-between gap-2">
+                <span>KDP MODULE 5 OF 5 • Standard Image &amp; Light Text Overlay (970 × 300 px)</span>
+                <button type="button" data-dl-canvas="canvasMod05" data-dl-name="07_KDP_Mod5_Closing_Banner_970x300.jpg" class="quick-dl-btn px-2.5 py-0.5 rounded bg-gray-900 hover:bg-redrockBright text-white text-[10px] font-bold transition">↓ Download JPEG #7</button>
+              </div>
+              <div class="rounded-sm overflow-hidden shadow-sm border border-gray-200">
+                <canvas id="canvasMod05" width="1940" height="600" class="aplus-canvas-preview"></canvas>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           VIEW 2: LIVE COPY EDITOR, 7 INDIVIDUAL JPEGS & 100-CHAR ALT-TEXT
+           ================================================================= -->
+      <div id="viewInspector" class="hidden space-y-5">
+
+        <div class="glass-panel rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+            <div>
+              <h3 class="text-sm font-bold text-white">Live 5-Module Copy &amp; Interior Spread Editor</h3>
+              <p class="text-xs text-gray-400">Edits sanitize against Amazon KDP's 4 Rejection Rules and re-render all 7 Retina JPEGs immediately.</p>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 rounded-lg bg-redrockBright/20 text-redrockBright font-semibold">Live 2x Canvas Sync</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Module 1: Hero Hook Headline (970×600)</label>
+              <input id="editHeroHeadline" type="text" class="w-full rounded-xl bg-black/55 border border-white/15 px-3 py-2 text-xs text-white focus:border-redrockBright focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Module 1: Hero Subheadline</label>
+              <input id="editHeroSub" type="text" class="w-full rounded-xl bg-black/55 border border-white/15 px-3 py-2 text-xs text-white focus:border-redrockBright focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Module 1 &amp; 2: Featured In-Book Pull-Quote</label>
+              <textarea id="editPullQuote" rows="2" class="w-full rounded-xl bg-black/55 border border-white/15 px-3 py-2 text-xs text-white focus:border-redrockBright focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Module 2: 3D Open-Book Interior Page Prose</label>
+              <textarea id="editInteriorExcerpt" rows="2" class="w-full rounded-xl bg-black/55 border border-white/15 px-3 py-2 text-xs text-white focus:border-redrockBright focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Module 2: 4 Callout Annotations (Comma-separated)</label>
+              <input id="editDnaNodes" type="text" class="w-full rounded-xl bg-black/55 border border-white/15 px-3 py-2 text-xs text-white focus:border-redrockBright focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Module 5: Closing Banner Headline (970×300)</label>
+              <input id="editClosingLine" type="text" class="w-full rounded-xl bg-black/55 border border-white/15 px-3 py-2 text-xs text-white focus:border-redrockBright focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-white/10">
+            <div class="space-y-2">
+              <label class="block text-[11px] text-amber-400 font-semibold">Module 3 (Column 1) Headline &amp; Copy</label>
+              <input id="editCardTitle0" type="text" class="w-full rounded-lg bg-black/55 border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+              <textarea id="editCardBody0" rows="3" class="w-full rounded-lg bg-black/55 border border-white/15 px-2.5 py-1.5 text-xs text-gray-300"></textarea>
+            </div>
+            <div class="space-y-2">
+              <label class="block text-[11px] text-amber-400 font-semibold">Module 3 (Column 2) Headline &amp; Copy</label>
+              <input id="editCardTitle1" type="text" class="w-full rounded-lg bg-black/55 border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+              <textarea id="editCardBody1" rows="3" class="w-full rounded-lg bg-black/55 border border-white/15 px-2.5 py-1.5 text-xs text-gray-300"></textarea>
+            </div>
+            <div class="space-y-2">
+              <label class="block text-[11px] text-amber-400 font-semibold">Module 3 (Column 3) Headline &amp; Copy</label>
+              <input id="editCardTitle2" type="text" class="w-full rounded-lg bg-black/55 border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+              <textarea id="editCardBody2" rows="3" class="w-full rounded-lg bg-black/55 border border-white/15 px-2.5 py-1.5 text-xs text-gray-300"></textarea>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-white/10">
+            <div class="space-y-2">
+              <label class="block text-[11px] text-emerald-400 font-semibold">Module 4 Headline &amp; Editorial Narrative</label>
+              <input id="editMod4Title" type="text" class="w-full rounded-lg bg-black/55 border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+              <textarea id="editMod4Body" rows="3" class="w-full rounded-lg bg-black/55 border border-white/15 px-2.5 py-1.5 text-xs text-gray-300"></textarea>
+            </div>
+            <div class="space-y-2">
+              <label class="block text-[11px] text-emerald-400 font-semibold">Module 4 Technical Spec Bullets (One per line)</label>
+              <textarea id="editMod4Bullets" rows="5" class="w-full rounded-lg bg-black/55 border border-white/15 px-2.5 py-1.5 text-xs text-gray-300"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7 Individual JPEG Cards + Alt-Text Copy Deck -->
+        <div id="inspectorCardsGrid" class="grid grid-cols-1 gap-4"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       STUDIO FOOTER — RED ROCK BOOK WRITERS & CREATOR: ASHER NOAH
+       ===================================================================== -->
+  <footer class="border-t border-white/10 bg-[#050608] py-5 px-4 sm:px-6 mt-8">
+    <div class="max-w-[1640px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400">
+      <div class="flex items-center gap-2">
+        <span class="font-brand font-black text-white">RED ROCK <span class="text-redrockBright">BOOK WRITERS</span></span>
+        <span>•</span>
+        <span>Red Rock Amazon A+ Content Creation Tool</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-gray-200">
+          Creator: <strong class="text-white">Asher Noah</strong> <span class="text-redrockBright font-semibold">(@Asher.ai)</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       COMPLETE SELF-CONTAINED STUDIO ENGINE
+       ===================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      // Mandatory 25% Opacity Bottom-Left Imprint on EVERY JPEG & EVERY PDF Page
+      const MANDATORY_IMPRINT_TEXT = "Tool by Asher Noah (Social Media: @Asher.ai)";
+
+      // Safe PDF.js Worker Configuration (Never throws even if CDN is delayed or sandboxed)
+      function ensurePdfWorkerConfigured() {
+        try {
+          if (typeof window.pdfjsLib !== "undefined" && window.pdfjsLib.GlobalWorkerOptions) {
+            if (!window.pdfjsLib.GlobalWorkerOptions.workerSrc) {
+              window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+                "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+            }
+          }
+        } catch (err) {
+          // Worker fallback handled with disableWorker: true during parsing
+        }
+      }
+
+      // Central Application State
+      const state = {
+        bookTitle: "Echoes of the Red Mesa",
+        authorName: "Victoria Vance",
+        bookSubtitle: "",
+        blueprint: "fiction", // fiction | nonfiction | illustrated
+        trimSize: "6 x 9 in (Trade Standard)",
+        summaryText: "",
+        manuscriptText: "",
+        wordCount: 78450,
+        pageCount: 308,
+        spineInches: 0.77,
+        isIllustrated: false,
+        isDemoLoaded: true,
+        theme: "chameleon", // chameleon | obsidian | editorial | blueprint
+        cleanedTermsCount: 0,
+
+        // Offscreen Canvas Buffers for Uploaded Assets
+        coverImg: null,
+        illustrations: [null, null, null],
+        illusCaptions: [
+          "Dawn Over the Crimson Butte",
+          "The 1924 Compass & Cedar Archive",
+          "Ridge Trail Across Painted Canyon"
+        ],
+
+        // Extracted 5-Swatch Cover Color DNA
+        palette: {
+          dominant: "#C82814",
+          secondary: "#436270",
+          accent: "#F59E0B",
+          darkBase: "#0C1017",
+          lightBase: "#F7F3EB"
+        },
+
+        // 5-Module Standard KDP Copy & 100-Char Alt-Text Keywords
+        copy: {
+          heroBadge: "IMMERSIVE EDITION • WRITTEN BY VICTORIA VANCE",
+          heroHeadline: "Where Canyon Silence Hides a Century of Buried Secrets",
+          heroSubheadline: "Crossing crimson desert mesas with three hand-drawn 1924 maps, archivist Clara Hollis must uncover a vanished expedition's truth.",
+          pullQuote: "“Some horizons do not wait to be discovered—they wait until you are brave enough to read what was carved into the stone.”",
+          pullQuoteAttribution: "— FROM ECHOES OF THE RED MESA",
+          interiorChapterTitle: "FROM THE OPENING PAGES",
+          interiorExcerpt: "At dawn the red cliffs caught fire long before warmth reached the valley floor. Clara unfolded the brittle vellum map across the hood of the truck, tracing the ink ridge where three generations of silence had begun. Every contour line matched the canyon rising before her.",
+          dnaHeader: "STORY DNA • TONE, STAKES & READING EXPERIENCE",
+          dnaNodes: ["Atmospheric World", "Magnetic Characters", "Relentless Pacing", "Resonant Finale"],
+          cards: [
+            {
+              badge: "STORY PILLAR I • SETTING",
+              title: "Vivid, Atmospheric World",
+              body: "Every chapter immerses readers in sun-drenched red mesas, nocturnal canyon winds, and rich archival detail."
+            },
+            {
+              badge: "STORY PILLAR II • STAKES",
+              title: "Unforgettable Character Arc",
+              body: "High-stakes choices, layered loyalties, and authentic emotion drive every revelation forward."
+            },
+            {
+              badge: "STORY PILLAR III • APPEAL",
+              title: "Crafted for Late-Night Reading",
+              body: "Paced with gripping discoveries and resonant prose that lingers long after the final page is turned."
+            }
+          ],
+          mod4Badge: "EDITION SPOTLIGHT",
+          mod4CardHeadline: "Archival Print & Digital",
+          mod4Title: "Inside Echoes of the Red Mesa — Edition Craftsmanship & Specs",
+          mod4Body: "Professionally written, edited, and typeset to Red Rock Book Writers publishing standards for effortless legibility across Amazon KDP paperback, hardcover and Kindle editions.",
+          mod4Bullets: [
+            "Author: Victoria Vance • Complete 78,450-word narrative (308 archival pages)",
+            "Physical Trim & Spine: 6 x 9 in (Trade Standard) with 0.77\" calculated spine",
+            "Interior Layout: Clean serif typesetting previewed directly in Module 2 above",
+            "Global Formats: Available in Hardcover, Trade Paperback, and Kindle eBook"
+          ],
+          closingHeadline: "Experience Echoes of the Red Mesa Across Print & Digital Editions",
+          closingSub: "By Victoria Vance • 78,450 Words • 308 Pages • Amazon KDP Global Standard",
+          altTexts: {
+            mod01: "3D standing hardcover book mockup of Echoes of the Red Mesa in canyon studio light",
+            mod02: "3D open book double page interior spread showing formatted prose and four story themes",
+            mod03A: "Square visual spotlight card one illustrating the crimson desert canyon setting",
+            mod03B: "Square visual spotlight card two highlighting dual timeline expedition mystery",
+            mod03C: "Square visual spotlight card three showcasing character stakes and narrative pacing",
+            mod04: "Multi-format print and digital edition specification graphic with page count seal",
+            mod05: "Dual angled 3D book showcase banner displaying hardcover paperback and digital editions"
+          }
+        }
+      };
+
+      // Exact 7-JPEG File Manifest Mapped to Standard KDP's 5 Modules
+      const MODULE_SPECS = [
+        {
+          id: "canvasMod01",
+          key: "mod01",
+          moduleNum: "KDP MODULE 1 OF 5",
+          filename: "01_KDP_Mod1_Seamless_Hero_970x600.jpg",
+          kdpModuleName: "Standard Image Header With Text (970 × 600 px)",
+          kdpDisplaySize: "970 × 600 px (Rendered at 1940 × 1200 px 2x Retina)",
+          purpose: "3D Standing Hardcover Mockup, Cover Color DNA Backdrop, Hook Headline & In-Book Quote (Bottom pixels lock seamlessly into Module 2)"
+        },
+        {
+          id: "canvasMod02",
+          key: "mod02",
+          moduleNum: "KDP MODULE 2 OF 5",
+          filename: "02_KDP_Mod2_Seamless_Interior_Spread_970x600.jpg",
+          kdpModuleName: "Standard Image Header With Text (970 × 600 px — Chained Seamless Banner)",
+          kdpDisplaySize: "970 × 600 px (Rendered at 1940 × 1200 px 2x Retina)",
+          purpose: "3D Open-Book Double-Page Interior Spread (Formatted Manuscript Prose + Right-Page Illustration when Illustration Mode is ON) & 4 Callouts"
+        },
+        {
+          id: "canvasMod03A",
+          key: "mod03A",
+          moduleNum: "KDP MODULE 3 OF 5 (LEFT)",
+          filename: "03_KDP_Mod3_Spotlight_1_300x300.jpg",
+          kdpModuleName: "Standard Three Images & Text — Column 1 (300 × 300 px)",
+          kdpDisplaySize: "300 × 300 px (Rendered at 600 × 600 px 2x Retina)",
+          purpose: "Manuscript Illustration #1 Plate (when Illustrated) or Cover-Palette Trope / Framework Card #1"
+        },
+        {
+          id: "canvasMod03B",
+          key: "mod03B",
+          moduleNum: "KDP MODULE 3 OF 5 (CENTER)",
+          filename: "04_KDP_Mod3_Spotlight_2_300x300.jpg",
+          kdpModuleName: "Standard Three Images & Text — Column 2 (300 × 300 px)",
+          kdpDisplaySize: "300 × 300 px (Rendered at 600 × 600 px 2x Retina)",
+          purpose: "Manuscript Illustration #2 Plate (when Illustrated) or Cover-Palette Trope / Framework Card #2"
+        },
+        {
+          id: "canvasMod03C",
+          key: "mod03C",
+          moduleNum: "KDP MODULE 3 OF 5 (RIGHT)",
+          filename: "05_KDP_Mod3_Spotlight_3_300x300.jpg",
+          kdpModuleName: "Standard Three Images & Text — Column 3 (300 × 300 px)",
+          kdpDisplaySize: "300 × 300 px (Rendered at 600 × 600 px 2x Retina)",
+          purpose: "Manuscript Illustration #3 Plate (when Illustrated) or Cover-Palette Trope / Framework Card #3"
+        },
+        {
+          id: "canvasMod04",
+          key: "mod04",
+          moduleNum: "KDP MODULE 4 OF 5",
+          filename: "06_KDP_Mod4_Edition_Specs_300x300.jpg",
+          kdpModuleName: "Standard Single Left Image (300 × 300 px + Editorial Copy & Tech Specs)",
+          kdpDisplaySize: "300 × 300 px (Rendered at 600 × 600 px 2x Retina)",
+          purpose: "Print &amp; Digital Edition Mockup + Trim, Page Count & Quality Seal"
+        },
+        {
+          id: "canvasMod05",
+          key: "mod05",
+          moduleNum: "KDP MODULE 5 OF 5",
+          filename: "07_KDP_Mod5_Closing_Banner_970x300.jpg",
+          kdpModuleName: "Standard Image & Light Text Overlay (970 × 300 px)",
+          kdpDisplaySize: "970 × 300 px (Rendered at 1940 × 600 px 2x Retina)",
+          purpose: "Atmospheric Multi-Angle Book Showcase Banner & KDP-Compliant Closing Hook"
+        }
+      ];
+
+      // ===================================================================
+      // UI TOAST NOTIFICATION HELPER (Never uses alert() or confirm())
+      // ===================================================================
+      function showToast(message, type = "success") {
+        const container = document.getElementById("toastContainer");
+        if (!container) return;
+        const colors = {
+          success: "border-emerald-500/50 bg-[#0D1F17]/95 text-emerald-200",
+          info: "border-sky-500/50 bg-[#0D1722]/95 text-sky-200",
+          error: "border-red-500/60 bg-[#240E0E]/95 text-red-200"
+        };
+        const toast = document.createElement("div");
+        toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-2xl text-xs font-semibold flex items-center gap-2.5 transition-all duration-300 ${colors[type] || colors.info}`;
+        const dotColor = type === "success" ? "bg-emerald-400" : type === "error" ? "bg-red-400" : "bg-sky-400";
+        toast.innerHTML = `<span class="w-2 h-2 rounded-full flex-shrink-0 ${dotColor}"></span><span>${message}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          toast.style.transform = "translateY(8px)";
+          setTimeout(() => toast.remove(), 300);
+        }, 3800);
+      }
+
+      // ===================================================================
+      // COLOR & GEOMETRY HELPERS
+      // ===================================================================
+      function clamp(v, min, max) {
+        return Math.max(min, Math.min(max, v));
+      }
+
+      function rgbToHex(r, g, b) {
+        return (
+          "#" +
+          [r, g, b]
+            .map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, "0"))
+            .join("")
+        );
+      }
+
+      function hexToRgb(hex) {
+        const clean = String(hex || "#C82814").replace("#", "").trim();
+        const full = clean.length === 3 ? clean.split("").map(c => c + c).join("") : clean.padEnd(6, "0");
+        const num = parseInt(full.slice(0, 6), 16) || 0xc82814;
+        return {
+          r: (num >> 16) & 255,
+          g: (num >> 8) & 255,
+          b: num & 255
+        };
+      }
+
+      function rgbaStr(hex, alpha) {
+        const { r, g, b } = hexToRgb(hex);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+
+      function adjustBrightness(hex, factor) {
+        const { r, g, b } = hexToRgb(hex);
+        if (factor >= 0) {
+          return rgbToHex(r + (255 - r) * factor, g + (255 - g) * factor, b + (255 - b) * factor);
+        }
+        const f = 1 + factor;
+        return rgbToHex(r * f, g * f, b * f);
+      }
+
+      function colorDistance(c1, c2) {
+        return Math.sqrt((c1.r - c2.r) ** 2 + (c1.g - c2.g) ** 2 + (c1.b - c2.b) ** 2);
+      }
+
+      // ===================================================================
+      // 3-TIER BULLETPROOF IMAGE DECODER INTO OFFSCREEN <CANVAS>
+      // Tier 1: createImageBitmap(file) -> <canvas> (Zero CSP data:/blob: issues)
+      // Tier 2: URL.createObjectURL(file) -> Image -> <canvas>
+      // Tier 3: FileReader.readAsDataURL(file) -> Image -> <canvas>
+      // ===================================================================
+      async function decodeUploadedImageToCanvas(file) {
+        if (!file) throw new Error("No image file provided");
+        const MAX_DIM = 1800;
+
+        function scaleDimensions(w, h) {
+          if (!w || !h) return { w: 900, h: 1350 };
+          const scale = Math.min(1, MAX_DIM / Math.max(w, h));
+          return {
+            w: Math.max(1, Math.round(w * scale)),
+            h: Math.max(1, Math.round(h * scale))
+          };
+        }
+
+        // TIER 1: createImageBitmap
+        if (typeof window.createImageBitmap === "function") {
+          try {
+            const bmp = await window.createImageBitmap(file);
+            const dims = scaleDimensions(bmp.width, bmp.height);
+            const c = document.createElement("canvas");
+            c.width = dims.w;
+            c.height = dims.h;
+            const ctx = c.getContext("2d");
+            ctx.drawImage(bmp, 0, 0, dims.w, dims.h);
+            if (typeof bmp.close === "function") bmp.close();
+            return c;
+          } catch (tier1Err) {
+            // Proceed to Tier 2
+          }
+        }
+
+        // TIER 2: Object URL
+        if (typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
+          try {
+            const objUrl = URL.createObjectURL(file);
+            try {
+              const img = await new Promise((resolve, reject) => {
+                const el = new Image();
+                el.onload = () => resolve(el);
+                el.onerror = err => reject(err);
+                el.src = objUrl;
+              });
+              const dims = scaleDimensions(img.naturalWidth || img.width, img.naturalHeight || img.height);
+              const c = document.createElement("canvas");
+              c.width = dims.w;
+              c.height = dims.h;
+              c.getContext("2d").drawImage(img, 0, 0, dims.w, dims.h);
+              return c;
+            } finally {
+              URL.revokeObjectURL(objUrl);
+            }
+          } catch (tier2Err) {
+            // Proceed to Tier 3
+          }
+        }
+
+        // TIER 3: FileReader DataURL Fallback
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(reader.error || new Error("FileReader failed"));
+          reader.readAsDataURL(file);
+        });
+
+        const img = await new Promise((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = err => reject(err);
+          el.src = dataUrl;
+        });
+
+        const dims = scaleDimensions(img.naturalWidth || img.width, img.naturalHeight || img.height);
+        const c = document.createElement("canvas");
+        c.width = dims.w;
+        c.height = dims.h;
+        c.getContext("2d").drawImage(img, 0, 0, dims.w, dims.h);
+        return c;
+      }
+
+      // Paint Offscreen Source Canvas onto Sidebar Preview <canvas>
+      function paintThumbnailCanvas(targetCanvasId, sourceCanvas, boxSizeW, boxSizeH) {
+        const target = document.getElementById(targetCanvasId);
+        if (!target || !sourceCanvas) return;
+        const w = boxSizeW || target.width || 240;
+        const h = boxSizeH || boxSizeW || target.height || 240;
+        target.width = w;
+        target.height = h;
+        const ctx = target.getContext("2d");
+        ctx.clearRect(0, 0, w, h);
+        drawImageCoverFit(ctx, sourceCanvas, 0, 0, w, h);
+        target.classList.remove("hidden");
+      }
+
+      // ===================================================================
+      // AUTOMATED 5-SWATCH COLOR DNA EXTRACTION FROM COVER PIXELS
+      // ===================================================================
+      function extractColorDNAFromImage(sourceCanvas) {
+        if (!sourceCanvas) return;
+        const sample = document.createElement("canvas");
+        sample.width = 64;
+        sample.height = 64;
+        const sctx = sample.getContext("2d");
+        sctx.drawImage(sourceCanvas, 0, 0, 64, 64);
+        const data = sctx.getImageData(0, 0, 64, 64).data;
+
+        const buckets = new Map();
+        for (let i = 0; i < data.length; i += 4) {
+          const a = data[i + 3];
+          if (a < 128) continue;
+          const r = data[i], g = data[i + 1], b = data[i + 2];
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          if (lum < 16 || lum > 244) continue;
+          const qr = Math.round(r / 24) * 24;
+          const qg = Math.round(g / 24) * 24;
+          const qb = Math.round(b / 24) * 24;
+          const key = `${qr},${qg},${qb}`;
+          const sat = Math.max(r, g, b) - Math.min(r, g, b);
+          const prev = buckets.get(key) || { r: qr, g: qg, b: qb, count: 0, sat };
+          prev.count += 1 + sat / 110;
+          buckets.set(key, prev);
+        }
+
+        const sorted = Array.from(buckets.values()).sort((a, b) => b.count - a.count);
+        const picked = [];
+        for (const cand of sorted) {
+          if (picked.every(p => colorDistance(p, cand) > 58)) {
+            picked.push(cand);
+          }
+          if (picked.length >= 4) break;
+        }
+
+        const dom = picked[0] ? rgbToHex(picked[0].r, picked[0].g, picked[0].b) : "#C82814";
+        const sec = picked[1] ? rgbToHex(picked[1].r, picked[1].g, picked[1].b) : adjustBrightness(dom, -0.32);
+        let acc = picked[2] ? rgbToHex(picked[2].r, picked[2].g, picked[2].b) : "#F59E0B";
+
+        // Ensure accent has bright contrast
+        const accRgb = hexToRgb(acc);
+        if (0.299 * accRgb.r + 0.587 * accRgb.g + 0.114 * accRgb.b < 110) {
+          acc = adjustBrightness(acc, 0.45);
+        }
+
+        state.palette = {
+          dominant: dom,
+          secondary: sec,
+          accent: acc,
+          darkBase: adjustBrightness(dom, -0.78),
+          lightBase: adjustBrightness(dom, 0.88)
+        };
+
+        renderPaletteSwatchesUI();
+      }
+
+      function renderPaletteSwatchesUI() {
+        const wrap = document.getElementById("paletteSwatches");
+        if (!wrap) return;
+        wrap.innerHTML = "";
+        [
+          state.palette.dominant,
+          state.palette.secondary,
+          state.palette.accent,
+          state.palette.darkBase,
+          state.palette.lightBase
+        ].forEach(hex => {
+          const chip = document.createElement("span");
+          chip.className = "w-4 h-4 rounded-full border border-white/25 shadow-sm inline-block";
+          chip.style.backgroundColor = hex;
+          chip.title = hex;
+          wrap.appendChild(chip);
+        });
+      }
+
+      // ===================================================================
+      // STRICT 4-RULE KDP POLICY SANITIZER
+      // ===================================================================
+      function sanitizeForKdpCompliance(text) {
+        if (!text) return "";
+        let clean = String(text);
+        const replacements = [
+          [/★+|⭐+|\b\d(\.\d)?\s*out\s*of\s*5\s*stars?\b|\bfive[- ]star\b/gi, "acclaimed"],
+          [/\b(amazon\s+review|customer\s+review|reader\s+review)s?\b/gi, "editorial praise"],
+          [/\bfor\s+fans\s+of\s+[A-Z][A-Za-z0-9\s'&-]{2,35}/g, "for discerning readers"],
+          [/#1\s*best\s*seller|#1\s*bestseller/gi, "standout edition"],
+          [/\b(bestselling|best-selling|bestseller|best\s+seller)\b/gi, "celebrated"],
+          [/\b(buy\s+now|order\s+now|order\s+today|add\s+to\s+cart|purchase\s+now|grab\s+your\s+copy|get\s+your\s+copy)\b/gi, "explore this edition"],
+          [/\b(free\s+shipping|money[- ]back\s+guarantee|100%\s+guarantee|discounted|discount|on\s+sale|limited[- ]time)\b/gi, "archival quality"],
+          [/\b(brand[- ]new|all[- ]new)\b/gi, "distinctive"],
+          [/\bnew\b/gi, "fresh"],
+          [/\blatest\b/gi, "signature"],
+          [/\bfree\b/gi, "included"],
+          [/\$\d+(\.\d{2})?/g, ""],
+          [/https?:\/\/[^\s]+|www\.[a-z0-9.-]+\.[a-z]{2,}/gi, ""],
+          [/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, ""]
+        ];
+        let hits = 0;
+        replacements.forEach(([regex, rep]) => {
+          if (regex.test(clean)) {
+            hits++;
+            clean = clean.replace(regex, rep);
+          }
+        });
+        if (hits > 0) {
+          state.cleanedTermsCount += hits;
+          const badge = document.getElementById("complianceCleanedCount");
+          if (badge) badge.textContent = `${state.cleanedTermsCount} KDP Risks Auto-Cleaned`;
+        }
+        return clean.replace(/\s{2,}/g, " ").trim();
+      }
+
+      // ===================================================================
+      // DEFENSIVE MANUSCRIPT PARSER (.DOCX Mammoth + Pure-JS XML Fallback, .PDF, .TXT)
+      // ===================================================================
+      function readFileAsArrayBuffer(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(reader.error || new Error("Could not read ArrayBuffer"));
+          reader.readAsArrayBuffer(file);
+        });
+      }
+
+      function readFileAsText(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ""));
+          reader.onerror = () => reject(reader.error || new Error("Could not read text file"));
+          reader.readAsText(file);
+        });
+      }
+
+      // Built-in Pure-JS .DOCX XML Fallback via JSZip (word/document.xml) if Mammoth is unavailable
+      async function extractDocxViaJsZipFallback(arrayBuffer) {
+        if (typeof window.JSZip === "undefined") {
+          throw new Error("Neither Mammoth nor JSZip available for DOCX parsing");
+        }
+        const zip = await window.JSZip.loadAsync(arrayBuffer);
+        const docXmlFile = zip.file("word/document.xml");
+        if (!docXmlFile) throw new Error("Invalid DOCX archive (missing word/document.xml)");
+        const xmlStr = await docXmlFile.async("string");
+        const withParagraphs = xmlStr
+          .replace(/<\/w:p>/gi, "\n")
+          .replace(/<w:tab\/>/gi, " ")
+          .replace(/<[^>]+>/g, "");
+        const txtArea = document.createElement("textarea");
+        txtArea.innerHTML = withParagraphs;
+        return txtArea.value;
+      }
+
+      async function parseManuscriptFile(file) {
+        const ext = (file.name.split(".").pop() || "").toLowerCase();
+        let extractedText = "";
+
+        if (ext === "docx") {
+          const arrayBuffer = await readFileAsArrayBuffer(file);
+          if (typeof window.mammoth !== "undefined" && window.mammoth.extractRawText) {
+            try {
+              const res = await window.mammoth.extractRawText({ arrayBuffer });
+              extractedText = res.value || "";
+            } catch (mammothErr) {
+              extractedText = await extractDocxViaJsZipFallback(arrayBuffer);
+            }
+          } else {
+            extractedText = await extractDocxViaJsZipFallback(arrayBuffer);
+          }
+        } else if (ext === "pdf") {
+          if (typeof window.pdfjsLib === "undefined") {
+            throw new Error("PDF.js is still loading — please wait a second or use Paste Manuscript Text.");
+          }
+          ensurePdfWorkerConfigured();
+          const arrayBuffer = await readFileAsArrayBuffer(file);
+          let pdf = null;
+          try {
+            pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer, disableWorker: true }).promise;
+          } catch (firstPdfErr) {
+            pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+          }
+          const maxPages = Math.min(pdf.numPages, 50);
+          const chunks = [];
+          for (let p = 1; p <= maxPages; p++) {
+            const page = await pdf.getPage(p);
+            const content = await page.getTextContent();
+            chunks.push(content.items.map(i => i.str).join(" "));
+          }
+          extractedText = chunks.join("\n");
+          if (pdf.numPages > maxPages) {
+            const avgWords = Math.max(110, extractedText.split(/\s+/).filter(Boolean).length / maxPages);
+            state.wordCount = Math.round(avgWords * pdf.numPages);
+          }
+        } else {
+          // .txt, .md, .rtf, .html, .csv
+          extractedText = await readFileAsText(file);
+          if (ext === "rtf") {
+            extractedText = extractedText.replace(/\\[a-z]+\d* ?|[{}]/gi, " ");
+          } else if (ext === "html" || ext === "htm") {
+            extractedText = extractedText.replace(/<[^>]+>/g, " ");
+          }
+        }
+
+        applyExtractedManuscriptText(extractedText, file.name);
+      }
+
+      function applyExtractedManuscriptText(rawText, sourceLabel) {
+        state.manuscriptText = String(rawText || "").replace(/\0/g, "").trim();
+        const words = state.manuscriptText ? state.manuscriptText.split(/\s+/).filter(Boolean).length : 0;
+        if (words > 0) {
+          state.wordCount = words;
+        }
+        state.pageCount = Math.max(24, Math.round(state.wordCount / 255));
+        state.spineInches = Number(Math.max(0.20, Math.min(1.90, state.pageCount * 0.0025)).toFixed(2));
+
+        // Auto-populate Book Title from filename if still in Demo state or blank
+        if (sourceLabel && sourceLabel !== "Pasted Manuscript Text") {
+          const cleanName = sourceLabel
+            .replace(/\.[^.]+$/, "")
+            .replace(/\b(manuscript|final|draft|edited|kdp|ingram|print|interior|v\d+)\b/gi, "")
+            .replace(/[_-]+/g, " ")
+            .replace(/\s{2,}/g, " ")
+            .trim();
+          const titleInput = document.getElementById("bookTitleInput");
+          if ((state.isDemoLoaded || !titleInput.value.trim()) && cleanName.length >= 2) {
+            titleInput.value = cleanName;
+            state.bookTitle = cleanName;
+          }
+        }
+
+        // Detect "by Author Name" near top of manuscript if demo or blank
+        const opening = state.manuscriptText.slice(0, 1000);
+        const byMatch = opening.match(/\bby\s+([A-Z][a-zA-Z.'-]+(?:\s+[A-Z][a-zA-Z.'-]+){1,2})/);
+        const authorInput = document.getElementById("authorNameInput");
+        if (byMatch && (state.isDemoLoaded || !authorInput.value.trim())) {
+          authorInput.value = byMatch[1].trim();
+          state.authorName = byMatch[1].trim();
+        }
+
+        state.isDemoLoaded = false;
+        updateManuscriptTelemetryUI(sourceLabel || "Manuscript Loaded");
+      }
+
+      function updateManuscriptTelemetryUI(label) {
+        if (label) {
+          document.getElementById("manuscriptFileName").textContent = label;
+          const badge = document.getElementById("manuscriptStatusBadge");
+          badge.textContent = `✓ ${state.wordCount.toLocaleString()} Words`;
+          badge.className = "text-[11px] px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold";
+        }
+        document.getElementById("metricWords").textContent = state.wordCount.toLocaleString();
+        document.getElementById("metricPages").textContent = `${state.pageCount} pp`;
+        document.getElementById("metricSpine").textContent = `${state.spineInches}"`;
+      }
+
+      // ===================================================================
+      // GOLDEN 2% NARRATIVE & 5-MODULE KDP BLUEPRINT SYNTHESIS ENGINE
+      // ===================================================================
+      function extractCleanManuscriptSentences(rawText) {
+        if (!rawText) return [];
+        const frontMatterNoise = /\b(copyright|all rights reserved|isbn|printed in|table of contents|acknowledgments|dedication|page\s+\d+|http|www\.)\b/i;
+        return rawText
+          .slice(0, 40000)
+          .replace(/\r\n/g, "\n")
+          .split(/(?<=[.!?])\s+/)
+          .map(s => s.replace(/\s+/g, " ").trim())
+          .filter(s => s.length >= 42 && s.length <= 220 && !frontMatterNoise.test(s));
+      }
+
+      function extractInteriorSpreadPassage(manuscript, summary, title) {
+        const sentences = extractCleanManuscriptSentences(manuscript);
+        if (sentences.length >= 2) {
+          const startIdx = Math.min(1, Math.max(0, sentences.length - 3));
+          return sanitizeForKdpCompliance(sentences.slice(startIdx, startIdx + 4).join(" ").slice(0, 390));
+        }
+        if (summary && summary.length > 35) {
+          return sanitizeForKdpCompliance(summary.slice(0, 360));
+        }
+        return sanitizeForKdpCompliance(
+          `Inside ${title}, every page pulls the reader deeper into an unforgettable world—pairing vivid storytelling with clean, reader-friendly archival typesetting.`
+        );
+      }
+
+      function synthesizeFiveModuleKdpSuite() {
+        state.bookTitle = sanitizeForKdpCompliance(document.getElementById("bookTitleInput").value.trim() || state.bookTitle || "Featured Book");
+        state.authorName = sanitizeForKdpCompliance(document.getElementById("authorNameInput").value.trim() || state.authorName || "Featured Author");
+        state.bookSubtitle = sanitizeForKdpCompliance(document.getElementById("bookSubtitleInput").value.trim());
+        state.blueprint = document.getElementById("blueprintSelect").value || "fiction";
+        state.trimSize = document.getElementById("trimSizeSelect").value;
+        state.summaryText = document.getElementById("bookSummaryInput").value.trim();
+
+        for (let i = 0; i < 3; i++) {
+          const capVal = document.getElementById(`illusCaption${i}`).value.trim();
+          state.illusCaptions[i] = sanitizeForKdpCompliance(capVal || `Interior Art Plate 0${i + 1}`);
+        }
+
+        const hasAnyUploadedIllus = state.illustrations.some(Boolean);
+        const activeBp = (state.isIllustrated || (hasAnyUploadedIllus && state.blueprint === "illustrated"))
+          ? "illustrated"
+          : state.blueprint;
+
+        const title = state.bookTitle;
+        const author = state.authorName;
+        const summary = state.summaryText;
+        const manuscript = state.manuscriptText;
+
+        const bpLabels = {
+          fiction: "Fiction & Series Blueprint",
+          nonfiction: "Non-Fiction & Guides Blueprint",
+          illustrated: "Illustrated, Children's & Gift Blueprint"
+        };
+        const simBadge = document.getElementById("simBlueprintBadge");
+        if (simBadge) simBadge.textContent = bpLabels[activeBp] || "Standard KDP 5-Module Flow";
+
+        const mod3Tag = document.getElementById("mod3ModeTag");
+        if (mod3Tag) {
+          mod3Tag.textContent = state.isIllustrated
+            ? "3 Manuscript Illustration Plates"
+            : activeBp === "nonfiction"
+            ? "3 Core Frameworks & Takeaways"
+            : "3 Story Pillars & World Cards";
+        }
+
+        const sumSentences = summary
+          .split(/(?<=[.!?])\s+/)
+          .map(s => sanitizeForKdpCompliance(s.replace(/\s+/g, " ").trim()))
+          .filter(s => s.length >= 20);
+
+        const msSentences = extractCleanManuscriptSentences(manuscript);
+        const scoredQuotes = [...msSentences].sort((a, b) => {
+          const score = str =>
+            (str.length >= 65 && str.length <= 165 ? 3 : 1) +
+            (/[—–;:]/.test(str) ? 1.5 : 0) +
+            (/\b(heart|light|shadow|truth|world|secret|power|memory|courage|life|time|dream|fire|stone|voice)\b/i.test(str) ? 2 : 0);
+          return score(b) - score(a);
+        });
+
+        const rawQuote = scoredQuotes[0] || sumSentences[0] || `Every chapter of ${title} invites readers beyond the ordinary into an edition crafted to endure.`;
+        const cleanQuote = `“${sanitizeForKdpCompliance(rawQuote.replace(/^["“']+|["”']+$/g, ""))}”`;
+        const interiorPassage = extractInteriorSpreadPassage(manuscript, summary, title);
+
+        let heroHeadline = state.bookSubtitle;
+        if (!heroHeadline) {
+          if (sumSentences[0]) {
+            heroHeadline = sumSentences[0].length <= 82 ? sumSentences[0] : sumSentences[0].slice(0, 79).replace(/\s+\S*$/, "") + "…";
+          } else if (activeBp === "nonfiction") {
+            heroHeadline = `A Clear, Practical Roadmap Inside ${title}`;
+          } else if (state.isIllustrated || activeBp === "illustrated") {
+            heroHeadline = `Step Inside the Illustrated World of ${title}`;
+          } else {
+            heroHeadline = `Enter the Unforgettable World of ${title}`;
+          }
+        }
+
+        const heroSubheadline = sumSentences[1]
+          ? sumSentences[1].slice(0, 175)
+          : sumSentences[0] && sumSentences[0] !== heroHeadline
+          ? sumSentences[0].slice(0, 175)
+          : `Written by ${author} • Professionally edited and designed for an immersive reading experience across print and digital editions.`;
+
+        let heroBadge = "";
+        let dnaHeader = "";
+        let dnaNodes = [];
+        let cards = [];
+        let mod4Title = "";
+        let mod4Body = "";
+        let mod4Bullets = [];
+        let mod4CardHeadline = "";
+
+        if (state.isIllustrated || activeBp === "illustrated") {
+          heroBadge = `ILLUSTRATED COLLECTOR'S EDITION • BY ${author.toUpperCase()}`;
+          dnaHeader = "INSIDE THE PHYSICAL BOOK • ARTWORK & STORYBOOK CRAFTSMANSHIP";
+          dnaNodes = ["Original Interior Art", "Open-Spread Flow", "Crisp Print Detail", "Keepsake Quality"];
+          cards = [
+            {
+              badge: "INTERIOR PLATE 01",
+              title: state.illusCaptions[0] || "Featured Illustration I",
+              body: sumSentences[0] || `Actual interior artwork from ${title}, pairing expressive visual storytelling with inviting page layout.`
+            },
+            {
+              badge: "INTERIOR PLATE 02",
+              title: state.illusCaptions[1] || "Featured Illustration II",
+              body: sumSentences[1] || `Designed so readers can preview the book's visual artistry directly inside the From the Publisher showcase.`
+            },
+            {
+              badge: "INTERIOR PLATE 03",
+              title: state.illusCaptions[2] || "Featured Illustration III",
+              body: sumSentences[2] || `Formatted for high-resolution vibrancy and effortless readability across every physical and digital spread.`
+            }
+          ];
+          mod4CardHeadline = "Print & Art Specs";
+          mod4Title = `Physical Trim, Paper & Illustration Specifications — ${title}`;
+          mod4Body = summary
+            ? sanitizeForKdpCompliance(summary.slice(0, 280))
+            : `Shoppers can inspect real interior artwork and page typography above—eliminating buyer hesitation over visual quality, font clarity, or trim proportions.`;
+          mod4Bullets = [
+            `Physical Trim Size: ${state.trimSize} — balanced proportions for comfortable viewing`,
+            `Extent & Spine: ${state.pageCount} pages (${state.spineInches}" spine width) with custom interior spreads`,
+            `Illustrated Plates: Showcases authentic manuscript illustrations alongside clean serif prose`,
+            `Distribution Standard: Engineered for Amazon KDP paperback, hardcover and Kindle editions`
+          ];
+        } else if (activeBp === "nonfiction") {
+          heroBadge = `PRACTICAL AUTHORITY & TRANSFORMATION • BY ${author.toUpperCase()}`;
+          dnaHeader = "CORE ARCHITECTURE • WHAT READERS MASTER INSIDE THIS EDITION";
+          dnaNodes = ["Clear Core Method", "Actionable Steps", "Real-World Clarity", "Lasting Reference"];
+          cards = [
+            {
+              badge: "FRAMEWORK I • CLARITY",
+              title: "Cut Through Complexity Fast",
+              body: sumSentences[0] || `${title} distills essential concepts into structured principles you can put to work immediately.`
+            },
+            {
+              badge: "FRAMEWORK II • APPLICATION",
+              title: "Step-by-Step Practical Tools",
+              body: sumSentences[1] || `Every chapter builds logically with clear takeaways, memorable frameworks, and focused guidance.`
+            },
+            {
+              badge: "FRAMEWORK III • MASTERY",
+              title: "Designed for Lifelong Reference",
+              body: sumSentences[2] || `Clean typography and organized chapter architecture let readers revisit core insights anytime.`
+            }
+          ];
+          mod4CardHeadline = "Author & Edition Specs";
+          mod4Title = `Inside ${title} — Author Vision & Edition Specifications`;
+          mod4Body = summary
+            ? sanitizeForKdpCompliance(summary.slice(0, 285))
+            : `Combining rigorous editorial structure with accessible prose, ${author} delivers a dependable blueprint from the opening page to the final chapter.`;
+          mod4Bullets = [
+            `Author: ${author} • Structured for immediate practical comprehension`,
+            `Manuscript Depth: ${state.wordCount.toLocaleString()} words across ${state.pageCount} cleanly typeset pages`,
+            `Physical Format: ${state.trimSize} (${state.spineInches}" spine) with reader-friendly margins`,
+            `Multi-Format Availability: Hardcover, Trade Paperback, and Kindle eBook`
+          ];
+        } else {
+          heroBadge = `IMMERSIVE EDITION • WRITTEN BY ${author.toUpperCase()}`;
+          dnaHeader = "STORY DNA • TONE, STAKES & READING EXPERIENCE";
+          dnaNodes = ["Atmospheric World", "Magnetic Characters", "Relentless Pacing", "Resonant Finale"];
+          cards = [
+            {
+              badge: "STORY PILLAR I • SETTING",
+              title: "Vivid, Atmospheric World",
+              body: sumSentences[0] || `From chapter one, ${title} immerses readers in a richly textured setting alive with tension and discovery.`
+            },
+            {
+              badge: "STORY PILLAR II • STAKES",
+              title: "Unforgettable Character Arc",
+              body: sumSentences[1] || `High-stakes choices, layered relationships, and authentic emotion drive every turning point.`
+            },
+            {
+              badge: "STORY PILLAR III • APPEAL",
+              title: "Crafted for Late-Night Reading",
+              body: sumSentences[2] || `Paced with gripping reveals and resonant prose that stays with readers long after the final page.`
+            }
+          ];
+          mod4CardHeadline = "Archival Print & Digital";
+          mod4Title = `Inside ${title} — Story Depth & Physical Edition Specs`;
+          mod4Body = summary
+            ? sanitizeForKdpCompliance(summary.slice(0, 285))
+            : `Preview an authentic typeset passage from ${title} in the 3D open-book spread above, edited and formatted for seamless immersion across print and digital formats.`;
+          mod4Bullets = [
+            `Author: ${author} • Complete ${state.wordCount.toLocaleString()}-word narrative (${state.pageCount} pages)`,
+            `Physical Trim & Spine: ${state.trimSize} (${state.spineInches}" calculated spine width)`,
+            `Interior Typesetting: Archival serif layout with balanced margins for effortless reading`,
+            `Global Editions: Available in Hardcover, Trade Paperback, and Kindle eBook`
+          ];
+        }
+
+        state.copy = {
+          heroBadge,
+          heroHeadline,
+          heroSubheadline,
+          pullQuote: cleanQuote,
+          pullQuoteAttribution: `— FROM ${title.toUpperCase()} BY ${author.toUpperCase()}`,
+          interiorChapterTitle: state.isIllustrated ? "INTERIOR STORY & ART SPREAD" : activeBp === "nonfiction" ? "INSIDE THE CHAPTERS" : "FROM THE OPENING PAGES",
+          interiorExcerpt: interiorPassage,
+          dnaHeader,
+          dnaNodes,
+          cards,
+          mod4Badge: state.isIllustrated ? "TECHNICAL SPECIFICATIONS" : activeBp === "nonfiction" ? "AUTHOR & EDITION BRIEF" : "EDITION SPOTLIGHT",
+          mod4CardHeadline,
+          mod4Title,
+          mod4Body,
+          mod4Bullets,
+          closingHeadline: `Experience ${title} Across Hardcover, Paperback & Digital Editions`,
+          closingSub: `By ${author} • ${state.wordCount.toLocaleString()} Words • ${state.pageCount} Pages • Amazon KDP Publishing Standard`,
+          altTexts: {
+            mod01: `3D hardcover book mockup of ${title} by ${author} in cover-matched studio lighting`.slice(0, 99),
+            mod02: `3D open book interior spread from ${title} showing formatted prose and four key highlights`.slice(0, 99),
+            mod03A: (state.isIllustrated ? `Manuscript illustration plate one from ${title}` : `Visual spotlight card one for ${title}`).slice(0, 99),
+            mod03B: (state.isIllustrated ? `Manuscript illustration plate two from ${title}` : `Visual spotlight card two for ${title}`).slice(0, 99),
+            mod03C: (state.isIllustrated ? `Manuscript illustration plate three from ${title}` : `Visual spotlight card three for ${title}`).slice(0, 99),
+            mod04: `Multi-format print and digital edition specification spotlight for ${title}`.slice(0, 99),
+            mod05: `Dual angled 3D book showcase banner displaying editions of ${title} by ${author}`.slice(0, 99)
+          }
+        };
+
+        syncCopyToEditorsAndDOM();
+        renderAllAPlusCanvases();
+      }
+
+      // ===================================================================
+      // PROCEDURAL HIGH-ART 2x RETINA CANVAS GRAPHICS ENGINE
+      // ===================================================================
+      function getThemeTokens() {
+        const p = state.palette;
+        if (state.theme === "obsidian") {
+          return {
+            isLight: false,
+            bgTop: "#07080C",
+            bgMid: "#12131C",
+            bgBottom: "#090A10",
+            glowPrimary: "#D97706",
+            glowSecondary: p.dominant,
+            accent: "#F59E0B",
+            textPrimary: "#F9FAFB",
+            textSecondary: "#D1D5DB",
+            cardSurface: "rgba(18, 20, 29, 0.84)",
+            borderStroke: "rgba(245, 158, 11, 0.42)",
+            headingFont: "'Cinzel', 'Playfair Display', Georgia, serif"
+          };
+        }
+        if (state.theme === "editorial") {
+          return {
+            isLight: true,
+            bgTop: "#FAF6EE",
+            bgMid: "#F3ECE0",
+            bgBottom: "#EAE0D0",
+            glowPrimary: p.dominant,
+            glowSecondary: p.secondary,
+            accent: adjustBrightness(p.dominant, -0.15),
+            textPrimary: "#111827",
+            textSecondary: "#374151",
+            cardSurface: "rgba(255, 252, 246, 0.90)",
+            borderStroke: rgbaStr(p.dominant, 0.30),
+            headingFont: "'Playfair Display', Georgia, serif"
+          };
+        }
+        if (state.theme === "blueprint") {
+          return {
+            isLight: false,
+            bgTop: "#0A121E",
+            bgMid: "#101E30",
+            bgBottom: "#091320",
+            glowPrimary: "#38BDF8",
+            glowSecondary: p.dominant,
+            accent: "#38BDF8",
+            textPrimary: "#F8FAFC",
+            textSecondary: "#CBD5E1",
+            cardSurface: "rgba(15, 26, 44, 0.85)",
+            borderStroke: "rgba(56, 189, 248, 0.36)",
+            headingFont: "'Montserrat', 'Inter', sans-serif"
+          };
+        }
+        // Default: Cover-Chameleon Color DNA Match
+        return {
+          isLight: false,
+          bgTop: adjustBrightness(p.dominant, -0.78),
+          bgMid: adjustBrightness(p.dominant, -0.62),
+          bgBottom: adjustBrightness(p.secondary, -0.76),
+          glowPrimary: p.dominant,
+          glowSecondary: p.secondary,
+          accent: p.accent,
+          textPrimary: "#FFFFFF",
+          textSecondary: "#E5E7EB",
+          cardSurface: "rgba(10, 13, 20, 0.72)",
+          borderStroke: rgbaStr(p.accent, 0.45),
+          headingFont: "'Playfair Display', Georgia, serif"
+        };
+      }
+
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+      }
+
+      function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines, align) {
+        const words = String(text || "").split(/\s+/).filter(Boolean);
+        if (!words.length) return y;
+        ctx.save();
+        ctx.textAlign = align || "left";
+        let line = "";
+        let curY = y;
+        let lineCount = 0;
+
+        for (let i = 0; i < words.length; i++) {
+          const testLine = line ? line + " " + words[i] : words[i];
+          if (ctx.measureText(testLine).width > maxWidth && line) {
+            lineCount++;
+            if (maxLines && lineCount >= maxLines) {
+              const trimmed = line.replace(/[.,;:!?-]*$/, "") + "…";
+              ctx.fillText(trimmed, x, curY);
+              ctx.restore();
+              return curY + lineHeight;
+            }
+            ctx.fillText(line, x, curY);
+            line = words[i];
+            curY += lineHeight;
+          } else {
+            line = testLine;
+          }
+        }
+        if (line) {
+          ctx.fillText(line, x, curY);
+          curY += lineHeight;
+        }
+        ctx.restore();
+        return curY;
+      }
+
+      function drawImageCoverFit(ctx, img, x, y, w, h) {
+        if (!img) return;
+        const iw = img.naturalWidth || img.width || 800;
+        const ih = img.naturalHeight || img.height || 800;
+        if (!iw || !ih) return;
+        const imgRatio = iw / ih;
+        const boxRatio = w / h;
+        let sx = 0, sy = 0, sw = iw, sh = ih;
+        if (imgRatio > boxRatio) {
+          sw = ih * boxRatio;
+          sx = (iw - sw) / 2;
+        } else {
+          sh = iw / boxRatio;
+          sy = (ih - sh) / 2;
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+      }
+
+      // Seamless Dual-Module Coordinate Atmospheric Backdrop
+      // When seamPart === 'top' (Mod 1) or 'bottom' (Mod 2), both share a single 2400px-tall virtual canvas
+      // so the bottom edge of Mod 1 and top edge of Mod 2 match pixel-for-pixel!
+      function drawAtmosphericBackground(ctx, W, H, tokens, seamPart) {
+        ctx.save();
+        const totalH = seamPart ? H * 2 : H;
+        const offsetY = seamPart === "bottom" ? -H : 0;
+
+        const baseGrad = ctx.createLinearGradient(0, offsetY, 0, offsetY + totalH);
+        baseGrad.addColorStop(0, tokens.bgTop);
+        baseGrad.addColorStop(0.5, tokens.bgMid);
+        baseGrad.addColorStop(1, tokens.bgBottom);
+        ctx.fillStyle = baseGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Soft Blurred Cover Aura Echo in Background
+        if (state.coverImg && !tokens.isLight) {
+          ctx.save();
+          ctx.globalAlpha = 0.12;
+          drawImageCoverFit(ctx, state.coverImg, -W * 0.05, offsetY - totalH * 0.05, W * 1.1, totalH * 1.1);
+          ctx.restore();
+          ctx.fillStyle = rgbaStr(tokens.bgMid, 0.72);
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        // Shared Radial Glows Across the Seam
+        const g1 = ctx.createRadialGradient(W * 0.22, offsetY + totalH * 0.28, 30, W * 0.22, offsetY + totalH * 0.28, W * 0.55);
+        g1.addColorStop(0, rgbaStr(tokens.glowPrimary, tokens.isLight ? 0.16 : 0.34));
+        g1.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g1;
+        ctx.fillRect(0, 0, W, H);
+
+        const g2 = ctx.createRadialGradient(W * 0.80, offsetY + totalH * 0.62, 40, W * 0.80, offsetY + totalH * 0.62, W * 0.52);
+        g2.addColorStop(0, rgbaStr(tokens.glowSecondary, tokens.isLight ? 0.14 : 0.30));
+        g2.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g2;
+        ctx.fillRect(0, 0, W, H);
+
+        // Continuous Sweeping Topographic / Foil Contour Curves Crossing the Seam
+        ctx.strokeStyle = rgbaStr(tokens.accent, tokens.isLight ? 0.14 : 0.16);
+        ctx.lineWidth = 2;
+        for (let k = 0; k < 4; k++) {
+          const yBase = offsetY + totalH * (0.34 + k * 0.11);
+          ctx.beginPath();
+          ctx.moveTo(-40, yBase);
+          ctx.bezierCurveTo(W * 0.30, yBase - 140, W * 0.68, yBase + 160, W + 40, yBase - 60);
+          ctx.stroke();
+        }
+
+        // Outer Ornamental Editorial Hairline Border
+        ctx.strokeStyle = rgbaStr(tokens.accent, tokens.isLight ? 0.22 : 0.24);
+        ctx.lineWidth = 1.5;
+        if (seamPart === "top") {
+          ctx.beginPath();
+          ctx.moveTo(28, H);
+          ctx.lineTo(28, 28);
+          ctx.lineTo(W - 28, 28);
+          ctx.lineTo(W - 28, H);
+          ctx.stroke();
+        } else if (seamPart === "bottom") {
+          ctx.beginPath();
+          ctx.moveTo(28, 0);
+          ctx.lineTo(28, H - 28);
+          ctx.lineTo(W - 28, H - 28);
+          ctx.lineTo(W - 28, 0);
+          ctx.stroke();
+        } else {
+          ctx.strokeRect(22, 22, W - 44, H - 44);
+        }
+
+        ctx.restore();
+      }
+
+      // Custom Vector Ornamental Pillar Emblems
+      function drawCustomVectorEmblem(ctx, cx, cy, r, index, accentHex) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.strokeStyle = accentHex;
+        ctx.fillStyle = rgbaStr(accentHex, 0.16);
+        ctx.lineWidth = 2.4;
+
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        const mode = index % 4;
+        if (mode === 0) {
+          // Compass Star
+          ctx.beginPath();
+          for (let i = 0; i < 8; i++) {
+            const ang = (i * Math.PI) / 4;
+            const len = i % 2 === 0 ? r * 0.68 : r * 0.30;
+            if (i === 0) ctx.moveTo(Math.cos(ang) * len, Math.sin(ang) * len);
+            else ctx.lineTo(Math.cos(ang) * len, Math.sin(ang) * len);
+          }
+          ctx.closePath();
+          ctx.stroke();
+        } else if (mode === 1) {
+          // Open Book Crest
+          ctx.beginPath();
+          ctx.moveTo(0, r * 0.42);
+          ctx.quadraticCurveTo(-r * 0.35, r * 0.18, -r * 0.58, r * 0.25);
+          ctx.lineTo(-r * 0.58, -r * 0.32);
+          ctx.quadraticCurveTo(-r * 0.28, -r * 0.38, 0, -r * 0.15);
+          ctx.quadraticCurveTo(r * 0.28, -r * 0.38, r * 0.58, -r * 0.32);
+          ctx.lineTo(r * 0.58, r * 0.25);
+          ctx.quadraticCurveTo(r * 0.35, r * 0.18, 0, r * 0.42);
+          ctx.stroke();
+        } else if (mode === 2) {
+          // Diamond Key Crest
+          ctx.beginPath();
+          ctx.moveTo(0, -r * 0.62);
+          ctx.lineTo(r * 0.52, 0);
+          ctx.lineTo(0, r * 0.62);
+          ctx.lineTo(-r * 0.52, 0);
+          ctx.closePath();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.20, 0, Math.PI * 2);
+          ctx.stroke();
+        } else {
+          // Crown / Mesa Sunburst
+          ctx.beginPath();
+          ctx.arc(0, r * 0.18, r * 0.38, Math.PI, 0);
+          ctx.stroke();
+          for (let a = -2; a <= 2; a++) {
+            const ang = -Math.PI / 2 + a * 0.42;
+            ctx.beginPath();
+            ctx.moveTo(Math.cos(ang) * r * 0.44, r * 0.18 + Math.sin(ang) * r * 0.44);
+            ctx.lineTo(Math.cos(ang) * r * 0.68, r * 0.18 + Math.sin(ang) * r * 0.68);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+
+      // Photorealistic 3D Perspective Standing Hardcover Book Mockup
+      function draw3DBookMockup(ctx, cx, cy, bookW, bookH, opts) {
+        const options = opts || {};
+        ctx.save();
+        ctx.translate(cx, cy);
+        if (options.tilt) ctx.rotate(options.tilt);
+
+        const spinePx = clamp(Math.round(state.spineInches * 56 * (bookW / 440)), 22, 68);
+        const perspDrop = Math.round(bookH * 0.045);
+        const pageDepth = Math.round(spinePx * 0.52);
+        const frontX = -bookW * 0.44;
+        const frontY = -bookH * 0.5;
+
+        // Ground Contact Shadow
+        const shGrad = ctx.createRadialGradient(0, bookH * 0.52, 12, 0, bookH * 0.52, bookW * 0.75);
+        shGrad.addColorStop(0, "rgba(0,0,0,0.68)");
+        shGrad.addColorStop(0.6, "rgba(0,0,0,0.24)");
+        shGrad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = shGrad;
+        ctx.beginPath();
+        ctx.ellipse(6, bookH * 0.52, bookW * 0.68, bookH * 0.08, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Fore-Edge Cream Pages Block (Right side thickness)
+        const rightEdgeX = frontX + bookW;
+        ctx.beginPath();
+        ctx.moveTo(rightEdgeX, frontY + perspDrop * 0.42);
+        ctx.lineTo(rightEdgeX + pageDepth, frontY + perspDrop * 0.18);
+        ctx.lineTo(rightEdgeX + pageDepth, frontY + bookH - perspDrop * 0.62);
+        ctx.lineTo(rightEdgeX, frontY + bookH - perspDrop * 0.42);
+        ctx.closePath();
+        const pageGrad = ctx.createLinearGradient(rightEdgeX, 0, rightEdgeX + pageDepth, 0);
+        pageGrad.addColorStop(0, "#E7DFCE");
+        pageGrad.addColorStop(0.5, "#F6F1E5");
+        pageGrad.addColorStop(1, "#CFC5B1");
+        ctx.fillStyle = pageGrad;
+        ctx.fill();
+
+        // 3D Spine Strip (Left of Front Cover)
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(frontX - spinePx, frontY + perspDrop * 0.36);
+        ctx.lineTo(frontX, frontY);
+        ctx.lineTo(frontX, frontY + bookH);
+        ctx.lineTo(frontX - spinePx, frontY + bookH - perspDrop * 0.36);
+        ctx.closePath();
+        ctx.clip();
+
+        if (state.coverImg) {
+          const cw = state.coverImg.naturalWidth || state.coverImg.width || 600;
+          const ch = state.coverImg.naturalHeight || state.coverImg.height || 900;
+          ctx.drawImage(state.coverImg, 0, 0, Math.max(20, cw * 0.14), ch, frontX - spinePx, frontY, spinePx, bookH);
+        } else {
+          ctx.fillStyle = state.palette.darkBase;
+          ctx.fillRect(frontX - spinePx, frontY, spinePx, bookH);
+        }
+
+        const spineShade = ctx.createLinearGradient(frontX - spinePx, 0, frontX, 0);
+        spineShade.addColorStop(0, "rgba(0,0,0,0.62)");
+        spineShade.addColorStop(0.35, "rgba(255,255,255,0.14)");
+        spineShade.addColorStop(1, "rgba(0,0,0,0.45)");
+        ctx.fillStyle = spineShade;
+        ctx.fillRect(frontX - spinePx, frontY, spinePx, bookH);
+        ctx.restore();
+
+        // Perspective Front Cover Plane (32 vertical perspective strips)
+        const strips = 32;
+        const stripW = bookW / strips;
+        const covW = state.coverImg ? (state.coverImg.naturalWidth || state.coverImg.width || 600) : 600;
+        const covH = state.coverImg ? (state.coverImg.naturalHeight || state.coverImg.height || 900) : 900;
+
+        for (let s = 0; s < strips; s++) {
+          const t = s / strips;
+          const yTop = frontY + t * perspDrop * 0.42;
+          const hStrip = bookH - t * perspDrop * 0.84;
+          const dx = frontX + s * stripW;
+
+          if (state.coverImg) {
+            ctx.drawImage(state.coverImg, t * covW, 0, covW / strips, covH, dx, yTop, stripW + 0.9, hStrip);
+          } else {
+            ctx.fillStyle = state.palette.dominant;
+            ctx.fillRect(dx, yTop, stripW + 0.9, hStrip);
+          }
+        }
+
+        // Hardcover Hinge Crease & Specular Sheen Overlay
+        const sheen = ctx.createLinearGradient(frontX, frontY, frontX + bookW, frontY + bookH * 0.4);
+        sheen.addColorStop(0, "rgba(255,255,255,0.24)");
+        sheen.addColorStop(0.04, "rgba(0,0,0,0.32)");
+        sheen.addColorStop(0.08, "rgba(255,255,255,0.12)");
+        sheen.addColorStop(0.45, "rgba(255,255,255,0.03)");
+        sheen.addColorStop(1, "rgba(0,0,0,0.22)");
+        ctx.fillStyle = sheen;
+        ctx.beginPath();
+        ctx.moveTo(frontX, frontY);
+        ctx.lineTo(frontX + bookW, frontY + perspDrop * 0.42);
+        ctx.lineTo(frontX + bookW, frontY + bookH - perspDrop * 0.42);
+        ctx.lineTo(frontX, frontY + bookH);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      // Photorealistic 3D Open-Book Double-Page Interior Spread
+      // Left Page: Formatted Manuscript Prose
+      // Right Page: Uploaded Manuscript Illustration (when Illustration Mode is ON) OR Continuing Prose Page
+      function drawOpenBookInteriorSpread(ctx, cx, cy, spreadW, spreadH, tokens) {
+        ctx.save();
+        const halfW = spreadW / 2;
+        const leftX = cx - halfW;
+        const topY = cy - spreadH / 2;
+        const arch = 22;
+
+        // Ambient Drop Shadow
+        const shGrad = ctx.createRadialGradient(cx, cy + spreadH * 0.47, 20, cx, cy + spreadH * 0.49, spreadW * 0.62);
+        shGrad.addColorStop(0, "rgba(0,0,0,0.65)");
+        shGrad.addColorStop(0.65, "rgba(0,0,0,0.24)");
+        shGrad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = shGrad;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + spreadH * 0.49, spreadW * 0.56, spreadH * 0.10, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Hardcover Case Binding Rim
+        drawRoundedRect(ctx, leftX - 14, topY - 10, spreadW + 28, spreadH + 24, 14);
+        ctx.fillStyle = adjustBrightness(state.palette.dominant, -0.48);
+        ctx.fill();
+        ctx.strokeStyle = rgbaStr(tokens.accent, 0.55);
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Fanned Page Stack Edges
+        ctx.fillStyle = "#DFD7C5";
+        ctx.fillRect(leftX - 8, topY + 4, 10, spreadH + 4);
+        ctx.fillRect(cx + halfW - 2, topY + 4, 10, spreadH + 4);
+
+        const excerpt = state.copy.interiorExcerpt || "Every page invites the reader deeper into the story.";
+        const words = excerpt.split(/\s+/).filter(Boolean);
+        const primarySpreadIllus = state.illustrations[0] || state.illustrations[1] || state.illustrations[2];
+        const showRightPageIllustration = state.isIllustrated && Boolean(primarySpreadIllus);
+
+        // LEFT PAGE: Formatted Manuscript Prose (with Drop-Cap Initial)
+        ctx.beginPath();
+        ctx.moveTo(leftX, topY);
+        ctx.quadraticCurveTo(leftX + halfW * 0.55, topY - arch, cx, topY + 6);
+        ctx.lineTo(cx, topY + spreadH + 6);
+        ctx.quadraticCurveTo(leftX + halfW * 0.55, topY + spreadH - arch, leftX, topY + spreadH);
+        ctx.closePath();
+        ctx.fillStyle = "#FAF6EC";
+        ctx.fill();
+
+        ctx.save();
+        ctx.clip();
+        ctx.fillStyle = "#9CA3AF";
+        ctx.font = "600 11px 'Inter', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(state.bookTitle.slice(0, 34).toUpperCase(), leftX + halfW * 0.5, topY + 38);
+
+        ctx.fillStyle = state.palette.dominant;
+        ctx.font = "800 13px 'Inter', sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(state.copy.interiorChapterTitle || "FROM THE OPENING PAGES", leftX + 34, topY + 74);
+
+        const firstChar = excerpt.charAt(0).toUpperCase() || "I";
+        const restExcerpt = excerpt.slice(1);
+        ctx.fillStyle = "#111827";
+        ctx.font = "700 54px 'Playfair Display', Georgia, serif";
+        ctx.textBaseline = "top";
+        ctx.fillText(firstChar, leftX + 32, topY + 100);
+
+        const leftWords = restExcerpt.split(/\s+/);
+        const headSlice = leftWords.slice(0, 16).join(" ");
+        const bodySlice = leftWords.slice(16, showRightPageIllustration ? 75 : 44).join(" ");
+
+        ctx.fillStyle = "#1F2937";
+        ctx.font = "400 16.5px Georgia, 'Playfair Display', serif";
+        drawWrappedText(ctx, headSlice, leftX + 78, topY + 106, halfW - 110, 25, 3, "left");
+        if (bodySlice) {
+          drawWrappedText(ctx, bodySlice, leftX + 34, topY + 184, halfW - 68, 25, 11, "left");
+        }
+
+        ctx.fillStyle = "#9CA3AF";
+        ctx.font = "600 12px 'Inter', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("— 12 —", leftX + halfW * 0.5, topY + spreadH - 36);
+        ctx.restore();
+
+        // RIGHT PAGE: Uploaded Manuscript Illustration Plate OR Continuing Manuscript Prose
+        ctx.beginPath();
+        ctx.moveTo(cx, topY + 6);
+        ctx.quadraticCurveTo(cx + halfW * 0.45, topY - arch, cx + halfW, topY);
+        ctx.lineTo(cx + halfW, topY + spreadH);
+        ctx.quadraticCurveTo(cx + halfW * 0.45, topY + spreadH - arch, cx, topY + spreadH + 6);
+        ctx.closePath();
+        ctx.fillStyle = "#FCF9F2";
+        ctx.fill();
+
+        ctx.save();
+        ctx.clip();
+        if (showRightPageIllustration) {
+          // Framed Full-Page Manuscript Illustration on Right Page
+          drawRoundedRect(ctx, cx + 22, topY + 24, halfW - 46, spreadH - 92, 10);
+          ctx.save();
+          ctx.clip();
+          drawImageCoverFit(ctx, primarySpreadIllus, cx + 22, topY + 24, halfW - 46, spreadH - 92);
+          ctx.restore();
+          ctx.strokeStyle = rgbaStr(state.palette.dominant, 0.35);
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          ctx.fillStyle = "#374151";
+          ctx.font = "italic 14px 'Playfair Display', Georgia, serif";
+          ctx.textAlign = "center";
+          ctx.fillText(state.illusCaptions[0] || "Featured Manuscript Illustration", cx + halfW * 0.5, topY + spreadH - 42);
+        } else {
+          // Continuing Editorial Page + Ornamental Pull-Quote Box
+          ctx.fillStyle = "#9CA3AF";
+          ctx.font = "600 11px 'Inter', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(state.authorName.slice(0, 32).toUpperCase(), cx + halfW * 0.5, topY + 38);
+
+          const remainingWords = words.slice(44).join(" ");
+          const rightTopProse = remainingWords.length > 30
+            ? remainingWords
+            : `Crafted with balanced margins and archival typography, ${state.bookTitle} delivers an effortless, deeply immersive reading experience across every chapter.`;
+
+          ctx.fillStyle = "#1F2937";
+          ctx.font = "400 16.5px Georgia, 'Playfair Display', serif";
+          ctx.textBaseline = "top";
+          const afterRightProse = drawWrappedText(ctx, rightTopProse, cx + 34, topY + 76, halfW - 68, 25, 6, "left");
+
+          // Inset Ornamental Epigraph Box on Right Page
+          const boxY = Math.max(topY + 250, afterRightProse + 20);
+          drawRoundedRect(ctx, cx + 32, boxY, halfW - 64, 185, 10);
+          ctx.fillStyle = "rgba(200, 40, 20, 0.05)";
+          ctx.fill();
+          ctx.strokeStyle = rgbaStr(state.palette.dominant, 0.32);
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+
+          ctx.fillStyle = "#111827";
+          ctx.font = "italic 600 16px 'Playfair Display', Georgia, serif";
+          drawWrappedText(ctx, state.copy.pullQuote, cx + 48, boxY + 22, halfW - 96, 24, 5, "left");
+
+          ctx.fillStyle = "#9CA3AF";
+          ctx.font = "600 12px 'Inter', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("— 13 —", cx + halfW * 0.5, topY + spreadH - 36);
+        }
+        ctx.restore();
+
+        // Realistic Center Spine Gutter Shadow
+        const gutter = ctx.createLinearGradient(cx - 34, 0, cx + 34, 0);
+        gutter.addColorStop(0, "rgba(0,0,0,0)");
+        gutter.addColorStop(0.44, "rgba(20,16,12,0.18)");
+        gutter.addColorStop(0.5, "rgba(10,8,6,0.34)");
+        gutter.addColorStop(0.56, "rgba(20,16,12,0.16)");
+        gutter.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = gutter;
+        ctx.fillRect(cx - 34, topY - 12, 68, spreadH + 24);
+
+        ctx.restore();
+      }
+
+      // ===================================================================
+      // MANDATORY 25% OPACITY BOTTOM-LEFT IMPRINT ON EVERY CANVAS JPEG
+      // ===================================================================
+      function drawMandatoryImprintOnCanvas(ctx, W, H, isLightBg) {
+        ctx.save();
+        ctx.globalAlpha = 0.25; // Exact 25% opacity requirement
+        const fontSize = W >= 1400 ? 18 : 11;
+        const padLeft = W >= 1400 ? 36 : 20;
+        const padBottom = W >= 1400 ? 28 : 16;
+        ctx.font = `600 ${fontSize}px 'Inter', sans-serif`;
+        ctx.fillStyle = isLightBg ? "#111827" : "#FFFFFF";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "bottom";
+        ctx.fillText(MANDATORY_IMPRINT_TEXT, padLeft, H - padBottom);
+        ctx.restore();
+      }
+
+      // ===================================================================
+      // RENDER ALL 5 STANDARD KDP MODULES (7 HIGH-RES 2X RETINA RGB JPEGS)
+      // ===================================================================
+      function renderModule01Hero() {
+        const canvas = document.getElementById("canvasMod01");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const W = canvas.width, H = canvas.height; // 1940 x 1200
+        const tokens = getThemeTokens();
+
+        drawAtmosphericBackground(ctx, W, H, tokens, "top");
+
+        // Studio Rim Halo Behind 3D Book
+        const halo = ctx.createRadialGradient(W * 0.26, H * 0.50, 40, W * 0.26, H * 0.50, 490);
+        halo.addColorStop(0, rgbaStr(tokens.accent, tokens.isLight ? 0.22 : 0.36));
+        halo.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = halo;
+        ctx.fillRect(0, 0, W, H);
+
+        // Optional Tilted Art Plate Behind Book when Illustrated
+        const bgIllus = state.illustrations[0] || state.illustrations[1] || state.illustrations[2];
+        if (state.isIllustrated && bgIllus) {
+          ctx.save();
+          ctx.translate(W * 0.15, H * 0.49);
+          ctx.rotate(-0.11);
+          drawRoundedRect(ctx, -185, -235, 370, 470, 18);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fill();
+          ctx.save();
+          drawRoundedRect(ctx, -173, -223, 346, 446, 12);
+          ctx.clip();
+          drawImageCoverFit(ctx, bgIllus, -173, -223, 346, 446);
+          ctx.restore();
+          ctx.restore();
+        }
+
+        // Standing 3D Hardcover Mockup
+        draw3DBookMockup(ctx, W * 0.27, H * 0.50, 495, 742);
+
+        // Right Editorial Column (Hook Headline + Subheadline + In-Book Quote Card)
+        const colX = W * 0.50;
+        const colW = W * 0.44;
+
+        ctx.save();
+        ctx.font = "800 19px 'Inter', sans-serif";
+        const badgeText = (state.copy.heroBadge || "PREMIER EDITION").slice(0, 56);
+        const pillW = Math.min(colW, ctx.measureText(badgeText).width + 46);
+        drawRoundedRect(ctx, colX, 145, pillW, 46, 23);
+        ctx.fillStyle = rgbaStr(tokens.accent, tokens.isLight ? 0.15 : 0.20);
+        ctx.fill();
+        ctx.strokeStyle = tokens.borderStroke;
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        ctx.fillStyle = tokens.accent;
+        ctx.textBaseline = "middle";
+        ctx.fillText(badgeText, colX + 23, 168);
+        ctx.restore();
+
+        ctx.fillStyle = tokens.textPrimary;
+        ctx.font = `700 62px ${tokens.headingFont}`;
+        ctx.textBaseline = "top";
+        const afterHeadY = drawWrappedText(ctx, state.copy.heroHeadline, colX, 220, colW, 74, 3, "left");
+
+        const ruleY = afterHeadY + 18;
+        ctx.strokeStyle = tokens.accent;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(colX, ruleY);
+        ctx.lineTo(colX + 180, ruleY);
+        ctx.stroke();
+
+        ctx.fillStyle = tokens.textSecondary;
+        ctx.font = "400 29px 'Inter', sans-serif";
+        const afterSubY = drawWrappedText(ctx, state.copy.heroSubheadline, colX, ruleY + 24, colW, 42, 3, "left");
+
+        // In-Book Endorsement / Excerpt Pull-Quote Card
+        const quoteY = Math.min(H - 255, Math.max(afterSubY + 34, 680));
+        drawRoundedRect(ctx, colX, quoteY, colW, 210, 20);
+        ctx.fillStyle = tokens.cardSurface;
+        ctx.fill();
+        ctx.strokeStyle = tokens.borderStroke;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        ctx.fillStyle = tokens.textPrimary;
+        ctx.font = `italic 600 26px ${tokens.headingFont}`;
+        drawWrappedText(ctx, state.copy.pullQuote, colX + 30, quoteY + 26, colW - 60, 36, 3, "left");
+
+        ctx.fillStyle = tokens.accent;
+        ctx.font = "800 15px 'Inter', sans-serif";
+        ctx.fillText(state.copy.pullQuoteAttribution || `— FROM ${state.bookTitle.toUpperCase()}`, colX + 30, quoteY + 165);
+
+        // Seamless Golden Connector Thread descending into Module 2
+        const seamGrad = ctx.createLinearGradient(W * 0.5, H - 85, W * 0.5, H);
+        seamGrad.addColorStop(0, "rgba(0,0,0,0)");
+        seamGrad.addColorStop(1, tokens.accent);
+        ctx.strokeStyle = seamGrad;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(W * 0.5, H - 85);
+        ctx.lineTo(W * 0.5, H);
+        ctx.stroke();
+
+        drawMandatoryImprintOnCanvas(ctx, W, H, tokens.isLight);
+      }
+
+      function renderModule02SeamlessInteriorAndQuote() {
+        const canvas = document.getElementById("canvasMod02");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const W = canvas.width, H = canvas.height; // 1940 x 1200
+        const tokens = getThemeTokens();
+
+        drawAtmosphericBackground(ctx, W, H, tokens, "bottom");
+
+        // Incoming Golden Thread from Module 1
+        ctx.save();
+        ctx.strokeStyle = tokens.accent;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(W * 0.5, 0);
+        ctx.lineTo(W * 0.5, 52);
+        ctx.stroke();
+        ctx.fillStyle = tokens.accent;
+        ctx.beginPath();
+        ctx.arc(W * 0.5, 58, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = tokens.accent;
+        ctx.font = "800 21px 'Inter', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("LOOK INSIDE THE EDITION • 3D DOUBLE-PAGE SPREAD & READER HIGHLIGHTS", W * 0.5, 100);
+
+        // Centered Large 3D Open-Book Double-Page Spread flanked by Callout Annotations
+        drawOpenBookInteriorSpread(ctx, W * 0.5, 485, 1040, 610, tokens);
+
+        // Left & Right Floating Callout Annotation Badges pointing to the Open Spread
+        const leftCallouts = [
+          { label: "AUTHENTIC PROSE", sub: "Real formatted interior text", y: 290 },
+          { label: state.trimSize.split("(")[0].trim().toUpperCase(), sub: `${state.pageCount} Archival Pages`, y: 550 }
+        ];
+        leftCallouts.forEach(c => {
+          drawRoundedRect(ctx, 76, c.y, 310, 108, 16);
+          ctx.fillStyle = tokens.cardSurface;
+          ctx.fill();
+          ctx.strokeStyle = tokens.borderStroke;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.fillStyle = tokens.accent;
+          ctx.font = "800 16px 'Inter', sans-serif";
+          ctx.textAlign = "left";
+          ctx.fillText(c.label, 100, c.y + 38);
+          ctx.fillStyle = tokens.textSecondary;
+          ctx.font = "500 18px 'Inter', sans-serif";
+          ctx.fillText(c.sub, 100, c.y + 72);
+        });
+
+        const rightCallouts = [
+          {
+            label: state.isIllustrated ? "ORIGINAL ARTWORK" : "EDITORIAL TYPESET",
+            sub: state.isIllustrated ? "Full-spread manuscript art" : "Balanced reader margins",
+            y: 290
+          },
+          {
+            label: "AMAZON KDP",
+            sub: `${state.wordCount.toLocaleString()} Words • Collector Grade`,
+            y: 550
+          }
+        ];
+        rightCallouts.forEach(c => {
+          const rx = W - 386;
+          drawRoundedRect(ctx, rx, c.y, 310, 108, 16);
+          ctx.fillStyle = tokens.cardSurface;
+          ctx.fill();
+          ctx.strokeStyle = tokens.borderStroke;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.fillStyle = tokens.accent;
+          ctx.font = "800 16px 'Inter', sans-serif";
+          ctx.textAlign = "left";
+          ctx.fillText(c.label, rx + 24, c.y + 38);
+          ctx.fillStyle = tokens.textSecondary;
+          ctx.font = "500 18px 'Inter', sans-serif";
+          ctx.fillText(c.sub, rx + 24, c.y + 72);
+        });
+
+        // Bottom 4 Story / Value Pillars Row
+        const padX = 84;
+        const gap = 26;
+        const pillW = (W - padX * 2 - gap * 3) / 4;
+        const pillY = 865;
+        const pillH = 238;
+
+        const nodes = state.copy.dnaNodes || ["Atmospheric World", "Character Depth", "Editorial Craft", "Memorable Finale"];
+        nodes.slice(0, 4).forEach((nodeTitle, idx) => {
+          const px = padX + idx * (pillW + gap);
+          drawRoundedRect(ctx, px, pillY, pillW, pillH, 20);
+          ctx.fillStyle = tokens.cardSurface;
+          ctx.fill();
+          ctx.strokeStyle = tokens.borderStroke;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          drawCustomVectorEmblem(ctx, px + pillW / 2, pillY + 76, 36, idx, tokens.accent);
+
+          ctx.fillStyle = tokens.accent;
+          ctx.font = "800 13px 'Inter', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(`0${idx + 1} • PILLAR`, px + pillW / 2, pillY + 140);
+
+          ctx.fillStyle = tokens.textPrimary;
+          ctx.font = `700 24px ${tokens.headingFont}`;
+          ctx.textBaseline = "top";
+          drawWrappedText(ctx, nodeTitle, px + pillW / 2, pillY + 160, pillW - 32, 30, 2, "center");
+        });
+
+        drawMandatoryImprintOnCanvas(ctx, W, H, tokens.isLight);
+      }
+
+      function renderModule03SquareCard(slotIndex) {
+        const canvasIds = ["canvasMod03A", "canvasMod03B", "canvasMod03C"];
+        const canvas = document.getElementById(canvasIds[slotIndex]);
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const W = canvas.width, H = canvas.height; // 600 x 600
+        const tokens = getThemeTokens();
+        const cardData = state.copy.cards[slotIndex] || { badge: `SPOTLIGHT 0${slotIndex + 1}`, title: "Story Highlight" };
+
+        drawAtmosphericBackground(ctx, W, H, tokens, null);
+
+        const slotIllus = state.illustrations[slotIndex];
+
+        if (slotIllus || (state.isIllustrated && state.illustrations.some(Boolean))) {
+          const artToDraw = slotIllus || state.illustrations.find(Boolean);
+          ctx.save();
+          drawRoundedRect(ctx, 24, 24, W - 48, H - 48, 22);
+          ctx.clip();
+          drawImageCoverFit(ctx, artToDraw, 24, 24, W - 48, H - 48);
+
+          const scrim = ctx.createLinearGradient(0, H * 0.46, 0, H);
+          scrim.addColorStop(0, "rgba(0,0,0,0)");
+          scrim.addColorStop(0.62, "rgba(7,9,14,0.80)");
+          scrim.addColorStop(1, "rgba(5,7,11,0.95)");
+          ctx.fillStyle = scrim;
+          ctx.fillRect(24, H * 0.44, W - 48, H * 0.56);
+          ctx.restore();
+
+          drawRoundedRect(ctx, 24, 24, W - 48, H - 48, 22);
+          ctx.strokeStyle = tokens.borderStroke;
+          ctx.lineWidth = 3;
+          ctx.stroke();
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(W - 72, 72, 30, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(8, 10, 15, 0.85)";
+          ctx.fill();
+          ctx.strokeStyle = tokens.accent;
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+          ctx.fillStyle = tokens.accent;
+          ctx.font = "800 16px 'Inter', sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(`0${slotIndex + 1}`, W - 72, 72);
+          ctx.restore();
+
+          ctx.fillStyle = tokens.accent;
+          ctx.font = "800 13px 'Inter', sans-serif";
+          ctx.textAlign = "left";
+          ctx.fillText(`INTERIOR ART PLATE 0${slotIndex + 1}`, 48, H - 120);
+
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = `700 27px ${tokens.headingFont}`;
+          ctx.textBaseline = "top";
+          drawWrappedText(ctx, state.illusCaptions[slotIndex] || cardData.title, 48, H - 96, W - 96, 33, 2, "left");
+
+          drawMandatoryImprintOnCanvas(ctx, W, H, false);
+        } else {
+          // Procedural Cover-Palette Spotlight Medallion Card
+          const cx = W / 2, cy = 222, rad = 124;
+
+          ctx.save();
+          ctx.strokeStyle = tokens.borderStroke;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad + 22, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([6, 8]);
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad + 40, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.clip();
+          if (state.coverImg) {
+            const cw = state.coverImg.naturalWidth || state.coverImg.width || 600;
+            const ch = state.coverImg.naturalHeight || state.coverImg.height || 900;
+            const zoomY = slotIndex === 0 ? 0 : slotIndex === 1 ? ch * 0.24 : ch * 0.44;
+            ctx.drawImage(state.coverImg, 0, zoomY, cw, ch * 0.54, cx - rad, cy - rad, rad * 2, rad * 2);
+            ctx.fillStyle = tokens.isLight ? "rgba(250, 246, 238, 0.72)" : "rgba(9, 12, 18, 0.64)";
+            ctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
+          } else {
+            ctx.fillStyle = tokens.cardSurface;
+            ctx.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
+          }
+          ctx.restore();
+
+          ctx.strokeStyle = tokens.accent;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.stroke();
+
+          drawCustomVectorEmblem(ctx, cx, cy, 54, slotIndex, tokens.accent);
+
+          ctx.fillStyle = tokens.accent;
+          ctx.font = "800 14px 'Inter', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(cardData.badge || `SPOTLIGHT 0${slotIndex + 1}`, W / 2, 54);
+
+          ctx.fillStyle = tokens.textPrimary;
+          ctx.font = `700 30px ${tokens.headingFont}`;
+          ctx.textBaseline = "top";
+          drawWrappedText(ctx, cardData.title, W / 2, 396, W - 84, 38, 2, "center");
+
+          ctx.strokeStyle = tokens.accent;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(W / 2 - 44, 508);
+          ctx.lineTo(W / 2 + 44, 508);
+          ctx.stroke();
+
+          drawMandatoryImprintOnCanvas(ctx, W, H, tokens.isLight);
+        }
+      }
+
+      function renderModule04SingleLeftSpotlight() {
+        const canvas = document.getElementById("canvasMod04");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const W = canvas.width, H = canvas.height; // 600 x 600
+        const tokens = getThemeTokens();
+
+        drawAtmosphericBackground(ctx, W, H, tokens, null);
+
+        ctx.fillStyle = tokens.accent;
+        ctx.font = "800 15px 'Inter', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(state.copy.mod4Badge || "EDITION SPOTLIGHT", W / 2, 54);
+
+        // Multi-Format Print + eBook Tablet Composite
+        // Subtle Digital eBook Reader Frame behind Standing Print Book
+        ctx.save();
+        drawRoundedRect(ctx, W * 0.50, H * 0.22, 165, 240, 14);
+        ctx.fillStyle = "#10131A";
+        ctx.fill();
+        ctx.strokeStyle = rgbaStr(tokens.accent, 0.55);
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        if (state.coverImg) {
+          ctx.save();
+          drawRoundedRect(ctx, W * 0.50 + 10, H * 0.22 + 14, 145, 212, 8);
+          ctx.clip();
+          drawImageCoverFit(ctx, state.coverImg, W * 0.50 + 10, H * 0.22 + 14, 145, 212);
+          ctx.restore();
+        }
+        ctx.restore();
+
+        // Foreground 3D Print Edition
+        draw3DBookMockup(ctx, W * 0.41, H * 0.47, 218, 328, { tilt: -0.03 });
+
+        // Specification Stamp Seal
+        ctx.save();
+        const sealX = W * 0.75, sealY = H * 0.67;
+        ctx.beginPath();
+        ctx.arc(sealX, sealY, 62, 0, Math.PI * 2);
+        ctx.fillStyle = "#0B0E14";
+        ctx.fill();
+        ctx.strokeStyle = tokens.accent;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.fillStyle = tokens.accent;
+        ctx.font = "800 22px 'Inter', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`${state.pageCount}`, sealX, sealY - 5);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "700 11px 'Inter', sans-serif";
+        ctx.fillText("PAGES", sealX, sealY + 14);
+        ctx.fillStyle = tokens.accent;
+        ctx.font = "600 10px 'Inter', sans-serif";
+        ctx.fillText(state.trimSize.split("(")[0].trim(), sealX, sealY + 31);
+        ctx.restore();
+
+        ctx.fillStyle = tokens.textPrimary;
+        ctx.font = `700 27px ${tokens.headingFont}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        drawWrappedText(ctx, state.copy.mod4CardHeadline || "Archival Print & Digital", W / 2, 492, W - 76, 33, 2, "center");
+
+        drawMandatoryImprintOnCanvas(ctx, W, H, tokens.isLight);
+      }
+
+      function renderModule05ClosingBanner() {
+        const canvas = document.getElementById("canvasMod05");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const W = canvas.width, H = canvas.height; // 1940 x 600
+        const tokens = getThemeTokens();
+
+        drawAtmosphericBackground(ctx, W, H, tokens, null);
+
+        draw3DBookMockup(ctx, W * 0.84, H * 0.50, 244, 366, { tilt: 0.08 });
+        draw3DBookMockup(ctx, W * 0.74, H * 0.53, 268, 402, { tilt: -0.04 });
+
+        const leftX = 92;
+        const maxTextW = W * 0.55;
+
+        ctx.fillStyle = tokens.accent;
+        ctx.font = "800 18px 'Inter', sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("AVAILABLE IN PRINT & DIGITAL FORMATS • AMAZON KDP EDITION", leftX, 102);
+
+        ctx.fillStyle = tokens.textPrimary;
+        ctx.font = `700 46px ${tokens.headingFont}`;
+        ctx.textBaseline = "top";
+        const afterTitleY = drawWrappedText(ctx, state.copy.closingHeadline, leftX, 136, maxTextW, 56, 2, "left");
+
+        ctx.fillStyle = tokens.textSecondary;
+        ctx.font = "400 24px 'Inter', sans-serif";
+        drawWrappedText(ctx, state.copy.closingSub, leftX, afterTitleY + 14, maxTextW, 34, 2, "left");
+
+        const formats = [
+          { title: "HARDCOVER EDITION", sub: "Archival Case Laminate & Spine" },
+          { title: "TRADE PAPERBACK", sub: `${state.trimSize.split("(")[0].trim()} • ${state.pageCount} Pages` },
+          { title: "KINDLE & DIGITAL", sub: "Crisp Reflowable Typesetting" }
+        ];
+
+        const badgeY = 402;
+        const badgeW = 332;
+        formats.forEach((fmt, idx) => {
+          const bx = leftX + idx * (badgeW + 20);
+          drawRoundedRect(ctx, bx, badgeY, badgeW, 106, 16);
+          ctx.fillStyle = tokens.cardSurface;
+          ctx.fill();
+          ctx.strokeStyle = tokens.borderStroke;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          ctx.fillStyle = tokens.accent;
+          ctx.font = "800 15px 'Inter', sans-serif";
+          ctx.fillText(fmt.title, bx + 20, badgeY + 26);
+
+          ctx.fillStyle = tokens.textPrimary;
+          ctx.font = "500 17px 'Inter', sans-serif";
+          ctx.fillText(fmt.sub, bx + 20, badgeY + 56);
+        });
+
+        drawMandatoryImprintOnCanvas(ctx, W, H, tokens.isLight);
+      }
+
+      function renderAllAPlusCanvases() {
+        renderModule01Hero();
+        renderModule02SeamlessInteriorAndQuote();
+        renderModule03SquareCard(0);
+        renderModule03SquareCard(1);
+        renderModule03SquareCard(2);
+        renderModule04SingleLeftSpotlight();
+        renderModule05ClosingBanner();
+
+        for (let i = 0; i < 3; i++) {
+          const card = state.copy.cards[i];
+          const tEl = document.getElementById(`simColTitle${i}`);
+          const bEl = document.getElementById(`simColBody${i}`);
+          if (tEl && card) tEl.textContent = card.title;
+          if (bEl && card) bEl.textContent = card.body;
+        }
+
+        const m4T = document.getElementById("simMod4Title");
+        const m4B = document.getElementById("simMod4Body");
+        const bulletsUl = document.getElementById("simMod4Bullets");
+        if (m4T) m4T.textContent = state.copy.mod4Title;
+        if (m4B) m4B.textContent = state.copy.mod4Body;
+        if (bulletsUl) {
+          bulletsUl.innerHTML = "";
+          (state.copy.mod4Bullets || []).forEach(b => {
+            const li = document.createElement("li");
+            li.textContent = b;
+            bulletsUl.appendChild(li);
+          });
+        }
+
+        renderInspectorCards();
+      }
+
+      // ===================================================================
+      // INSPECTOR CARDS, INDIVIDUAL JPEG DOWNLOAD & ALT-TEXT CLIPBOARD
+      // ===================================================================
+      function copyTextSafe(str) {
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Copied to clipboard!", "info");
+        } catch (err) {
+          showToast("Select and press Ctrl+C to copy.", "info");
+        }
+        ta.remove();
+      }
+
+      function canvasToJpegBlob(canvas, quality) {
+        return new Promise(resolve => {
+          if (canvas.toBlob) {
+            canvas.toBlob(
+              blob => {
+                if (blob) {
+                  resolve(blob);
+                  return;
+                }
+                resolve(dataUrlToBlob(canvas.toDataURL("image/jpeg", quality || 0.94)));
+              },
+              "image/jpeg",
+              quality || 0.94
+            );
+          } else {
+            resolve(dataUrlToBlob(canvas.toDataURL("image/jpeg", quality || 0.94)));
+          }
+        });
+      }
+
+      function dataUrlToBlob(dataUrl) {
+        const parts = dataUrl.split(",");
+        const byteString = atob(parts[1]);
+        const mimeString = parts[0].split(":")[1].split(";")[0];
+        const ab = new ArrayBuffer(byteString.length);
+        const ia = new Uint8Array(ab);
+        for (let i = 0; i < byteString.length; i++) {
+          ia[i] = byteString.charCodeAt(i);
+        }
+        return new Blob([ab], { type: mimeString });
+      }
+
+      function triggerBlobDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 3500);
+      }
+
+      async function downloadSingleCanvasJpeg(canvasId, filename) {
+        const c = document.getElementById(canvasId);
+        if (!c) return;
+        const blob = await canvasToJpegBlob(c, 0.95);
+        triggerBlobDownload(blob, filename);
+        showToast(`Downloaded ${filename}`, "success");
+      }
+
+      function renderInspectorCards() {
+        const grid = document.getElementById("inspectorCardsGrid");
+        if (!grid) return;
+        grid.innerHTML = "";
+
+        MODULE_SPECS.forEach((spec, idx) => {
+          const srcCanvas = document.getElementById(spec.id);
+          const altVal = state.copy.altTexts[spec.key] || "";
+
+          const card = document.createElement("div");
+          card.className = "glass-panel rounded-2xl p-4 flex flex-col md:flex-row items-start md:items-center gap-4";
+
+          const thumbCanvas = document.createElement("canvas");
+          thumbCanvas.width = 320;
+          thumbCanvas.height = Math.round(320 * (srcCanvas.height / srcCanvas.width));
+          thumbCanvas.className = "w-full md:w-56 rounded-lg border border-white/15 flex-shrink-0 bg-black";
+          thumbCanvas.getContext("2d").drawImage(srcCanvas, 0, 0, thumbCanvas.width, thumbCanvas.height);
+
+          const info = document.createElement("div");
+          info.className = "flex-1 min-w-0 space-y-2 w-full";
+          info.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-redrockBright/20 text-redrockBright">${spec.moduleNum}</span>
+                <span class="text-xs font-bold text-white ml-2">${spec.filename}</span>
+              </div>
+              <span class="text-[11px] text-gray-400">${spec.kdpDisplaySize}</span>
+            </div>
+            <p class="text-xs text-gray-300">${spec.purpose}</p>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">
+              <input type="text" maxlength="100" data-alt-key="${spec.key}" value="${altVal.replace(/"/g, "&quot;")}" class="alt-edit-input flex-1 rounded-lg bg-black/60 border border-white/15 px-3 py-1.5 text-xs text-gray-100 focus:outline-none focus:border-redrockBright" />
+              <button type="button" class="copy-alt-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white">Copy Alt-Text</button>
+              <button type="button" class="dl-single-btn px-3.5 py-1.5 rounded-lg bg-redrockBright hover:brightness-110 text-xs font-bold text-white">↓ Download JPEG #${idx + 1}</button>
+            </div>
+          `;
+
+          info.querySelector(".alt-edit-input").addEventListener("input", ev => {
+            state.copy.altTexts[spec.key] = ev.target.value.slice(0, 100);
+          });
+          info.querySelector(".copy-alt-btn").addEventListener("click", () => {
+            copyTextSafe(state.copy.altTexts[spec.key] || "");
+          });
+          info.querySelector(".dl-single-btn").addEventListener("click", () => {
+            downloadSingleCanvasJpeg(spec.id, spec.filename);
+          });
+
+          card.appendChild(thumbCanvas);
+          card.appendChild(info);
+          grid.appendChild(card);
+        });
+      }
+
+      // ===================================================================
+      // ILLUSTRATION MODE TOGGLE & DEMO PROCEDURAL GENERATORS
+      // ===================================================================
+      function setIllustrationMode(enabled) {
+        state.isIllustrated = Boolean(enabled);
+        const btn = document.getElementById("illustrationToggleBtn");
+        const knob = document.getElementById("illustrationToggleKnob");
+        const statusTxt = document.getElementById("illusModeStatusText");
+
+        if (btn && knob) {
+          btn.setAttribute("aria-checked", String(state.isIllustrated));
+          if (state.isIllustrated) {
+            btn.classList.remove("bg-gray-700");
+            btn.classList.add("bg-amber-500");
+            knob.classList.remove("translate-x-0");
+            knob.classList.add("translate-x-5");
+          } else {
+            btn.classList.add("bg-gray-700");
+            btn.classList.remove("bg-amber-500");
+            knob.classList.add("translate-x-0");
+            knob.classList.remove("translate-x-5");
+          }
+        }
+        if (statusTxt) {
+          statusTxt.innerHTML = state.isIllustrated
+            ? `Illustration Mode: <strong class="text-amber-400">ON — Framing 3 Illustrations in Spread &amp; Module 3</strong>`
+            : `Illustration Mode: <strong class="text-gray-200">OFF</strong> (Upload below or toggle ON)`;
+        }
+      }
+
+      function generateProceduralCoverCanvas(title, author) {
+        const c = document.createElement("canvas");
+        c.width = 800;
+        c.height = 1200;
+        const ctx = c.getContext("2d");
+
+        const sky = ctx.createLinearGradient(0, 0, 0, 1200);
+        sky.addColorStop(0, "#0D131D");
+        sky.addColorStop(0.45, "#421610");
+        sky.addColorStop(0.75, "#B92B15");
+        sky.addColorStop(1, "#180A08");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, 800, 1200);
+
+        // Sun Halo Behind Red Mesa
+        const sun = ctx.createRadialGradient(400, 620, 30, 400, 620, 340);
+        sun.addColorStop(0, "#FBBF24");
+        sun.addColorStop(0.4, "rgba(238, 49, 15, 0.55)");
+        sun.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = sun;
+        ctx.fillRect(0, 0, 800, 1200);
+
+        // Red Rock Mesa Silhouette
+        ctx.fillStyle = "#5B1109";
+        ctx.beginPath();
+        ctx.moveTo(0, 880);
+        ctx.lineTo(140, 820);
+        ctx.lineTo(220, 600);
+        ctx.lineTo(360, 600);
+        ctx.lineTo(395, 535);
+        ctx.lineTo(510, 535);
+        ctx.lineTo(565, 720);
+        ctx.lineTo(680, 740);
+        ctx.lineTo(800, 875);
+        ctx.lineTo(800, 1200);
+        ctx.lineTo(0, 1200);
+        ctx.closePath();
+        ctx.fill();
+
+        // Slate Canyon Foreground Layers
+        ctx.fillStyle = "#243944";
+        ctx.beginPath();
+        ctx.moveTo(0, 960);
+        ctx.quadraticCurveTo(260, 895, 400, 1020);
+        ctx.quadraticCurveTo(560, 895, 800, 960);
+        ctx.lineTo(800, 1200);
+        ctx.lineTo(0, 1200);
+        ctx.closePath();
+        ctx.fill();
+
+        // Gold Foil Border
+        ctx.strokeStyle = "rgba(245, 158, 11, 0.65)";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(44, 44, 712, 1112);
+
+        ctx.fillStyle = "#F59E0B";
+        ctx.font = "700 22px 'Inter', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("A RED ROCK PRESS EDITION", 400, 130);
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "700 72px 'Cinzel', Georgia, serif";
+        ctx.textBaseline = "top";
+        drawWrappedText(ctx, title.toUpperCase(), 400, 195, 640, 84, 3, "center");
+
+        ctx.fillStyle = "#FDE68A";
+        ctx.font = "700 32px 'Montserrat', sans-serif";
+        ctx.fillText(author.toUpperCase(), 400, 1065);
+
+        return c;
+      }
+
+      function generateProceduralIllustrationCanvas(index) {
+        const c = document.createElement("canvas");
+        c.width = 800;
+        c.height = 800;
+        const ctx = c.getContext("2d");
+
+        const palettes = [
+          ["#1A1023", "#C82814", "#F59E0B"],
+          ["#0E1D28", "#436270", "#FBBF24"],
+          ["#23100E", "#EE310F", "#FDE68A"]
+        ];
+        const [c1, c2, c3] = palettes[index % 3];
+        const g = ctx.createLinearGradient(0, 0, 800, 800);
+        g.addColorStop(0, c1);
+        g.addColorStop(0.6, c2);
+        g.addColorStop(1, "#090C12");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 800, 800);
+
+        const sun = ctx.createRadialGradient(400, 320, 20, 400, 320, 280);
+        sun.addColorStop(0, c3);
+        sun.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = sun;
+        ctx.fillRect(0, 0, 800, 800);
+
+        ctx.fillStyle = "rgba(10, 12, 18, 0.78)";
+        ctx.beginPath();
+        ctx.moveTo(0, 610);
+        ctx.lineTo(190, 460 + index * 20);
+        ctx.lineTo(350, 460 + index * 20);
+        ctx.lineTo(460, 370);
+        ctx.lineTo(610, 520);
+        ctx.lineTo(800, 590);
+        ctx.lineTo(800, 800);
+        ctx.lineTo(0, 800);
+        ctx.closePath();
+        ctx.fill();
+
+        drawCustomVectorEmblem(ctx, 400, 250, 86, index, c3);
+        return c;
+      }
+
+      // ===================================================================
+      // SHOWCASE PDF GENERATOR (WITH MANDATORY 25% OPACITY IMPRINT EVERY PAGE)
+      // ===================================================================
+      function stampMandatoryPdfImprint(doc) {
+        const totalPages = doc.internal.getNumberOfPages();
+        for (let p = 1; p <= totalPages; p++) {
+          doc.setPage(p);
+          const pageH = doc.internal.pageSize.getHeight();
+          doc.saveGraphicsState();
+          if (typeof doc.GState === "function") {
+            doc.setGState(new doc.GState({ opacity: 0.25 }));
+            doc.setTextColor(25, 30, 40);
+          } else {
+            // Fallback simulated 25% opacity tone if GState unavailable
+            doc.setTextColor(185, 188, 194);
+          }
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(8.5);
+          doc.text(MANDATORY_IMPRINT_TEXT, 28, pageH - 16);
+          doc.restoreGraphicsState();
+        }
+      }
+
+      function generateShowcasePdfDocument() {
+        if (typeof window.jspdf === "undefined" || !window.jspdf.jsPDF) {
+          throw new Error("jsPDF library is still initializing — please try again in a moment.");
+        }
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: "portrait", unit: "pt", format: "a4" });
+        const PW = doc.internal.pageSize.getWidth();
+        const PH = doc.internal.pageSize.getHeight();
+
+        const img01 = document.getElementById("canvasMod01").toDataURL("image/jpeg", 0.90);
+        const img02 = document.getElementById("canvasMod02").toDataURL("image/jpeg", 0.90);
+        const img03A = document.getElementById("canvasMod03A").toDataURL("image/jpeg", 0.90);
+        const img03B = document.getElementById("canvasMod03B").toDataURL("image/jpeg", 0.90);
+        const img03C = document.getElementById("canvasMod03C").toDataURL("image/jpeg", 0.90);
+        const img04 = document.getElementById("canvasMod04").toDataURL("image/jpeg", 0.90);
+        const img05 = document.getElementById("canvasMod05").toDataURL("image/jpeg", 0.90);
+
+        // PAGE 1: FULL 5-MODULE AMAZON KDP STACKED SIMULATION
+        doc.setFillColor(252, 252, 253);
+        doc.rect(0, 0, PW, PH, "F");
+
+        doc.setFillColor(10, 12, 16);
+        doc.rect(0, 0, PW, 72, "F");
+        doc.setFillColor(238, 49, 15);
+        doc.rect(0, 70, PW, 3, "F");
+
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(14);
+        doc.text("RED ROCK BOOK WRITERS", 32, 29);
+
+        doc.setTextColor(238, 49, 15);
+        doc.setFontSize(8.8);
+        doc.text("GOLDEN 2% AMAZON A+ CONTENT CREATION TOOL — SHOWCASE", 32, 45);
+
+        doc.setTextColor(215, 220, 228);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8.5);
+        doc.text("Creator: Asher Noah (@Asher.ai)", PW - 32, 29, { align: "right" });
+        doc.text(`${state.bookTitle} (${state.authorName})`, PW - 32, 45, { align: "right" });
+
+        // Book Color DNA & Spec Bar
+        doc.setFillColor(243, 245, 248);
+        doc.roundedRect(32, 82, PW - 64, 36, 5, 5, "F");
+        doc.setTextColor(20, 24, 32);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9);
+        doc.text(`${state.bookTitle} — by ${state.authorName}`, 42, 97);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7.5);
+        doc.setTextColor(75, 85, 99);
+        doc.text(
+          `${state.wordCount.toLocaleString()} Words  |  Est. ${state.pageCount} Pages (${state.spineInches}" Spine)  |  Trim: ${state.trimSize}  |  5 Standard KDP Modules`,
+          42,
+          110
+        );
+
+        [state.palette.dominant, state.palette.secondary, state.palette.accent, state.palette.darkBase].forEach((hex, idx) => {
+          const { r, g, b } = hexToRgb(hex);
+          doc.setFillColor(r, g, b);
+          doc.roundedRect(PW - 124 + idx * 20, 93, 14, 14, 3, 3, "F");
+        });
+
+        const stackW = 382;
+        const stackX = (PW - stackW) / 2;
+        let curY = 132;
+
+        doc.setTextColor(15, 17, 17);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9);
+        doc.text("Amazon KDP Live Page Simulation — 'From the publisher' (970px Spec)", stackX, curY);
+        curY += 7;
+
+        const h600 = stackW * (600 / 970);
+        doc.addImage(img01, "JPEG", stackX, curY, stackW, h600);
+        curY += h600; // Zero gap for seamless waterfall
+        doc.addImage(img02, "JPEG", stackX, curY, stackW, h600);
+        curY += h600 + 7;
+
+        const colGap = 8;
+        const colW = (stackW - colGap * 2) / 3;
+        [img03A, img03B, img03C].forEach((im, idx) => {
+          const cx = stackX + idx * (colW + colGap);
+          doc.addImage(im, "JPEG", cx, curY, colW, colW);
+          doc.setTextColor(15, 17, 17);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(6.6);
+          doc.text((state.copy.cards[idx]?.title || "").slice(0, 30), cx, curY + colW + 8);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(5.6);
+          doc.setTextColor(65, 72, 82);
+          const splitBody = doc.splitTextToSize(state.copy.cards[idx]?.body || "", colW);
+          doc.text(splitBody.slice(0, 2), cx, curY + colW + 15);
+        });
+        curY += colW + 25;
+
+        const m4W = 70;
+        doc.addImage(img04, "JPEG", stackX, curY, m4W, m4W);
+        doc.setTextColor(15, 17, 17);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(7.2);
+        doc.text(state.copy.mod4Title.slice(0, 66), stackX + m4W + 9, curY + 9);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(6);
+        doc.setTextColor(55, 65, 81);
+        const m4BodyLines = doc.splitTextToSize(state.copy.mod4Body, stackW - m4W - 12);
+        doc.text(m4BodyLines.slice(0, 3), stackX + m4W + 9, curY + 18);
+        (state.copy.mod4Bullets || []).slice(0, 3).forEach((b, bi) => {
+          doc.text(`• ${b.slice(0, 78)}`, stackX + m4W + 9, curY + 41 + bi * 8.5);
+        });
+        curY += m4W + 7;
+
+        const h300 = stackW * (300 / 970);
+        if (curY + h300 < PH - 26) {
+          doc.addImage(img05, "JPEG", stackX, curY, stackW, h300);
+        }
+
+        // PAGE 2: FULL-WIDTH PROOFS FOR MODULES 1 & 2
+        doc.addPage();
+        doc.setFillColor(252, 252, 253);
+        doc.rect(0, 0, PW, PH, "F");
+        doc.setFillColor(10, 12, 16);
+        doc.rect(0, 0, PW, 52, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(11);
+        doc.text("KDP MODULES 1 & 2 — SEAMLESS 970 × 600 PX BANNERS & ALT-TEXT", 32, 32);
+        doc.setTextColor(238, 49, 15);
+        doc.setFontSize(8.5);
+        doc.text("Red Rock Book Writers | @Asher.ai", PW - 32, 32, { align: "right" });
+
+        let p2Y = 74;
+        const p2W = PW - 84;
+        const p2H = p2W * (600 / 970);
+        [
+          { img: img01, spec: MODULE_SPECS[0] },
+          { img: img02, spec: MODULE_SPECS[1] }
+        ].forEach(item => {
+          doc.setTextColor(200, 40, 20);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(9);
+          doc.text(`${item.spec.moduleNum}: ${item.spec.filename}`, 42, p2Y);
+          p2Y += 8;
+          doc.addImage(item.img, "JPEG", 42, p2Y, p2W, p2H);
+          p2Y += p2H + 12;
+          doc.setTextColor(35, 42, 52);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(8);
+          doc.text(`KDP Module: ${item.spec.kdpModuleName}`, 42, p2Y);
+          p2Y += 12;
+          doc.text(`100-Char Image Keywords (Alt-Text): "${state.copy.altTexts[item.spec.key]}"`, 42, p2Y);
+          p2Y += 22;
+        });
+
+        // PAGE 3: MODULES 3, 4 & 5 PROOFS + UPLOAD & COMPLIANCE GUIDE
+        doc.addPage();
+        doc.setFillColor(252, 252, 253);
+        doc.rect(0, 0, PW, PH, "F");
+        doc.setFillColor(10, 12, 16);
+        doc.rect(0, 0, PW, 52, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(11);
+        doc.text("KDP MODULES 3, 4 & 5 — SPOTLIGHTS, EDITION SPECS & COPY DECK", 32, 32);
+        doc.setTextColor(238, 49, 15);
+        doc.setFontSize(8.5);
+        doc.text("Creator: Asher Noah (@Asher.ai)", PW - 32, 32, { align: "right" });
+
+        let p3Y = 74;
+        doc.setTextColor(200, 40, 20);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9);
+        doc.text("KDP MODULE 3 OF 5 — Standard Three Images & Text (3 × 300 × 300 px)", 32, p3Y);
+        p3Y += 10;
+
+        const sqGap = 14;
+        const sqW = (PW - 64 - sqGap * 2) / 3;
+        [img03A, img03B, img03C].forEach((im, idx) => {
+          const sx = 32 + idx * (sqW + sqGap);
+          doc.addImage(im, "JPEG", sx, p3Y, sqW, sqW);
+          doc.setTextColor(15, 17, 17);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(8);
+          doc.text(`Col ${idx + 1}: ${(state.copy.cards[idx]?.title || "").slice(0, 28)}`, sx, p3Y + sqW + 12);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(7);
+          doc.setTextColor(55, 65, 81);
+          const lines = doc.splitTextToSize(state.copy.cards[idx]?.body || "", sqW);
+          doc.text(lines.slice(0, 4), sx, p3Y + sqW + 23);
+        });
+        p3Y += sqW + 66;
+
+        doc.setTextColor(200, 40, 20);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9);
+        doc.text("KDP MODULE 4 OF 5 — Standard Single Left Image (300 × 300 px + Editorial Copy & Specs)", 32, p3Y);
+        p3Y += 10;
+        doc.addImage(img04, "JPEG", 32, p3Y, 108, 108);
+        doc.setTextColor(15, 17, 17);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(8.8);
+        doc.text(state.copy.mod4Title.slice(0, 62), 152, p3Y + 13);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7.4);
+        doc.setTextColor(55, 65, 81);
+        const m4Lines = doc.splitTextToSize(state.copy.mod4Body, PW - 186);
+        doc.text(m4Lines.slice(0, 3), 152, p3Y + 26);
+        (state.copy.mod4Bullets || []).slice(0, 4).forEach((b, bi) => {
+          doc.text(`• ${b.slice(0, 76)}`, 152, p3Y + 62 + bi * 11);
+        });
+        p3Y += 122;
+
+        doc.setTextColor(200, 40, 20);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9);
+        doc.text("KDP MODULE 5 OF 5 — Standard Image & Light Text Overlay (970 × 300 px)", 32, p3Y);
+        p3Y += 8;
+        const m5W = PW - 64;
+        const m5H = m5W * (300 / 970);
+        doc.addImage(img05, "JPEG", 32, p3Y, m5W, m5H);
+
+        // Stamp 25% Opacity Imprint on Bottom-Left of Every Page
+        stampMandatoryPdfImprint(doc);
+
+        return doc;
+      }
+
+      function buildKdpUploadGuideTxt() {
+        return `========================================================================
+RED ROCK AMAZON A+ CONTENT CREATION TOOL — STANDARD KDP 5-MODULE PACKAGE
+Creator: Asher Noah (Social Media: @Asher.ai)
+========================================================================
+
+BOOK TITLE:  ${state.bookTitle}
+AUTHOR:      ${state.authorName}
+BLUEPRINT:   ${state.blueprint.toUpperCase()} (Illustration Mode: ${state.isIllustrated ? "ON" : "OFF"})
+SPECS:       ${state.wordCount.toLocaleString()} Words | Est. ${state.pageCount} Pages (${state.spineInches}" Spine) | Trim: ${state.trimSize}
+
+------------------------------------------------------------------------
+READY-TO-PASTE KDP MODULE SEQUENCE, COPY & 100-CHAR ALT-TEXT KEYWORDS
+------------------------------------------------------------------------
+
+[MODULE 1 OF 5] — Standard Image Header With Text (970 x 600 px)
+  JPEG File: 01_KDP_Mod1_Seamless_Hero_970x600.jpg
+  Image Keywords (Alt-Text): ${state.copy.altTexts.mod01}
+
+[MODULE 2 OF 5] — Standard Image Header With Text (970 x 600 px — Seamless Chained Interior Spread)
+  JPEG File: 02_KDP_Mod2_Seamless_Interior_Spread_970x600.jpg
+  Image Keywords (Alt-Text): ${state.copy.altTexts.mod02}
+
+[MODULE 3 OF 5] — Standard Three Images & Text (3 x 300 x 300 px)
+  Column 1 JPEG: 03_KDP_Mod3_Spotlight_1_300x300.jpg
+  Column 1 Alt-Text: ${state.copy.altTexts.mod03A}
+  Column 1 Headline: ${state.copy.cards[0].title}
+  Column 1 Body Copy: ${state.copy.cards[0].body}
+
+  Column 2 JPEG: 04_KDP_Mod3_Spotlight_2_300x300.jpg
+  Column 2 Alt-Text: ${state.copy.altTexts.mod03B}
+  Column 2 Headline: ${state.copy.cards[1].title}
+  Column 2 Body Copy: ${state.copy.cards[1].body}
+
+  Column 3 JPEG: 05_KDP_Mod3_Spotlight_3_300x300.jpg
+  Column 3 Alt-Text: ${state.copy.altTexts.mod03C}
+  Column 3 Headline: ${state.copy.cards[2].title}
+  Column 3 Body Copy: ${state.copy.cards[2].body}
+
+[MODULE 4 OF 5] — Standard Single Left Image (300 x 300 px + Editorial Copy & Spec Bullets)
+  JPEG File: 06_KDP_Mod4_Edition_Specs_300x300.jpg
+  Image Keywords (Alt-Text): ${state.copy.altTexts.mod04}
+  Headline: ${state.copy.mod4Title}
+  Body Copy: ${state.copy.mod4Body}
+  Bullet Highlights / Technical Specifications:
+${(state.copy.mod4Bullets || []).map(b => `    • ${b}`).join("\n")}
+
+[MODULE 5 OF 5] — Standard Image & Light Text Overlay (970 x 300 px)
+  JPEG File: 07_KDP_Mod5_Closing_Banner_970x300.jpg
+  Image Keywords (Alt-Text): ${state.copy.altTexts.mod05}
+
+------------------------------------------------------------------------
+${MANDATORY_IMPRINT_TEXT}
+`;
+      }
+
+      // ===================================================================
+      // COMPLETE .ZIP PACKAGE & STANDALONE SHOWCASE PDF EXPORTERS
+      // ===================================================================
+      async function exportPdfShowcaseOnly() {
+        try {
+          showToast("Generating 3-Page Executive Showcase PDF...", "info");
+          renderAllAPlusCanvases();
+          const doc = generateShowcasePdfDocument();
+          const safeSlug = (state.bookTitle || "Book").replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "");
+          doc.save(`${safeSlug}_Amazon_A_Plus_Content_Showcase.pdf`);
+          showToast("Showcase PDF downloaded with 25% Asher Noah imprint!", "success");
+        } catch (err) {
+          showToast(err.message || "Could not build PDF.", "error");
+        }
+      }
+
+      async function exportCompleteZipPackage() {
+        try {
+          if (typeof window.JSZip === "undefined") {
+            showToast("JSZip library is still loading — please wait 1 second and click again.", "error");
+            return;
+          }
+          showToast("Packaging 7 Retina JPEGs + Showcase PDF into .ZIP...", "info");
+          renderAllAPlusCanvases();
+
+          const zip = new window.JSZip();
+          const jpegFolder = zip.folder("01_Ready_To_Publish_KDP_JPEGs");
+
+          for (const spec of MODULE_SPECS) {
+            const c = document.getElementById(spec.id);
+            const blob = await canvasToJpegBlob(c, 0.95);
+            jpegFolder.file(spec.filename, blob);
+          }
+
+          // Showcase PDF inside ZIP
+          const pdfDoc = generateShowcasePdfDocument();
+          const pdfArrayBuffer = pdfDoc.output("arraybuffer");
+          zip.file("Amazon_A_Plus_Content_Showcase.pdf", pdfArrayBuffer);
+
+          // Copy & Upload Guide inside ZIP
+          zip.file("KDP_Module_Copy_and_Upload_Guide.txt", buildKdpUploadGuideTxt());
+
+          const zipBlob = await zip.generateAsync({ type: "blob", compression: "DEFLATE" });
+          const safeSlug = (state.bookTitle || "Book").replace(/[^a-z0-9]+/gi, "_").replace(/^_|_$/g, "");
+          triggerBlobDownload(zipBlob, `${safeSlug}_RedRock_A_Plus_Content_Package.zip`);
+          showToast("Complete .ZIP (7 JPEGs + Showcase PDF + Copy Guide) downloaded!", "success");
+        } catch (err) {
+          showToast(err.message || "Error creating ZIP package.", "error");
+        }
+      }
+
+      // ===================================================================
+      // LIVE COPY DECK SYNC
+      // ===================================================================
+      function syncCopyToEditorsAndDOM() {
+        document.getElementById("editHeroHeadline").value = state.copy.heroHeadline;
+        document.getElementById("editHeroSub").value = state.copy.heroSubheadline;
+        document.getElementById("editPullQuote").value = state.copy.pullQuote;
+        document.getElementById("editInteriorExcerpt").value = state.copy.interiorExcerpt;
+        document.getElementById("editDnaNodes").value = state.copy.dnaNodes.join(", ");
+        document.getElementById("editClosingLine").value = state.copy.closingHeadline;
+
+        for (let i = 0; i < 3; i++) {
+          document.getElementById(`editCardTitle${i}`).value = state.copy.cards[i].title;
+          document.getElementById(`editCardBody${i}`).value = state.copy.cards[i].body;
+        }
+
+        document.getElementById("editMod4Title").value = state.copy.mod4Title;
+        document.getElementById("editMod4Body").value = state.copy.mod4Body;
+        document.getElementById("editMod4Bullets").value = (state.copy.mod4Bullets || []).join("\n");
+      }
+
+      function bindLiveCopyEditorEvents() {
+        const onEdit = () => {
+          state.copy.heroHeadline = sanitizeForKdpCompliance(document.getElementById("editHeroHeadline").value);
+          state.copy.heroSubheadline = sanitizeForKdpCompliance(document.getElementById("editHeroSub").value);
+          state.copy.pullQuote = sanitizeForKdpCompliance(document.getElementById("editPullQuote").value);
+          state.copy.interiorExcerpt = sanitizeForKdpCompliance(document.getElementById("editInteriorExcerpt").value);
+
+          const rawNodes = document.getElementById("editDnaNodes").value
+            .split(",")
+            .map(s => sanitizeForKdpCompliance(s.trim()))
+            .filter(Boolean);
+          if (rawNodes.length > 0) {
+            while (rawNodes.length < 4) rawNodes.push("Editorial Craft");
+            state.copy.dnaNodes = rawNodes.slice(0, 4);
+          }
+
+          state.copy.closingHeadline = sanitizeForKdpCompliance(document.getElementById("editClosingLine").value);
+
+          for (let i = 0; i < 3; i++) {
+            state.copy.cards[i].title = sanitizeForKdpCompliance(document.getElementById(`editCardTitle${i}`).value);
+            state.copy.cards[i].body = sanitizeForKdpCompliance(document.getElementById(`editCardBody${i}`).value);
+          }
+
+          state.copy.mod4Title = sanitizeForKdpCompliance(document.getElementById("editMod4Title").value);
+          state.copy.mod4Body = sanitizeForKdpCompliance(document.getElementById("editMod4Body").value);
+          state.copy.mod4Bullets = document.getElementById("editMod4Bullets").value
+            .split("\n")
+            .map(s => sanitizeForKdpCompliance(s.trim()))
+            .filter(Boolean);
+
+          renderAllAPlusCanvases();
+        };
+
+        [
+          "editHeroHeadline", "editHeroSub", "editPullQuote", "editInteriorExcerpt", "editDnaNodes", "editClosingLine",
+          "editCardTitle0", "editCardBody0", "editCardTitle1", "editCardBody1", "editCardTitle2", "editCardBody2",
+          "editMod4Title", "editMod4Body", "editMod4Bullets"
+        ].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener("input", onEdit);
+        });
+      }
+
+      // ===================================================================
+      // UNIFIED FILE HANDLERS (SHARED BY NATIVE OVERLAY INPUTS & DRAG-DROP)
+      // ===================================================================
+      async function handleCoverFileSelected(file) {
+        if (!file) return;
+        const decoded = await decodeUploadedImageToCanvas(file);
+
+        if (state.isDemoLoaded) {
+          state.isDemoLoaded = false;
+          const guessedTitle = file.name
+            .replace(/\.[^.]+$/, "")
+            .replace(/\b(cover|front|ebook|kdp|ingram|final|print)\b/gi, "")
+            .replace(/[_-]+/g, " ")
+            .replace(/\s{2,}/g, " ")
+            .trim();
+          if (guessedTitle.length >= 2) {
+            document.getElementById("bookTitleInput").value = guessedTitle;
+            state.bookTitle = guessedTitle;
+          }
+        }
+
+        state.coverImg = decoded;
+        paintThumbnailCanvas("coverPreviewCanvas", decoded, 160, 224);
+        document.getElementById("coverFileName").textContent = file.name;
+        document.getElementById("coverMetaInfo").textContent = `${decoded.width} × ${decoded.height} px • 5-Swatch DNA Extracted`;
+        const badge = document.getElementById("coverStatusBadge");
+        badge.textContent = "✓ Cover Uploaded";
+        badge.className = "text-[11px] px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold";
+
+        extractColorDNAFromImage(decoded);
+        synthesizeFiveModuleKdpSuite();
+        showToast("Cover Uploaded — All 5 Modules Updated!", "success");
+      }
+
+      async function handleManuscriptFileSelected(file) {
+        if (!file) return;
+        showToast(`Reading manuscript "${file.name}"...`, "info");
+        await parseManuscriptFile(file);
+        synthesizeFiveModuleKdpSuite();
+        showToast(`Manuscript Uploaded (${state.wordCount.toLocaleString()} words) — All 5 Modules Updated!`, "success");
+      }
+
+      async function handleSummaryFileSelected(file) {
+        if (!file) return;
+        const txt = await readFileAsText(file);
+        state.isDemoLoaded = false;
+        document.getElementById("bookSummaryInput").value = txt.trim();
+        state.summaryText = txt.trim();
+        synthesizeFiveModuleKdpSuite();
+        showToast("Book Summary Uploaded — All 5 Modules Updated!", "success");
+      }
+
+      async function handleIllustrationFileSelected(slotIdx, file) {
+        if (!file) return;
+        if (state.isDemoLoaded) {
+          state.illustrations = [null, null, null];
+          for (let k = 0; k < 3; k++) {
+            document.getElementById(`illusPreview${k}`).classList.add("hidden");
+            document.getElementById(`illusEmpty${k}`).classList.remove("hidden");
+          }
+          state.isDemoLoaded = false;
+        }
+
+        const decoded = await decodeUploadedImageToCanvas(file);
+        state.illustrations[slotIdx] = decoded;
+        paintThumbnailCanvas(`illusPreview${slotIdx}`, decoded, 240, 240);
+        document.getElementById(`illusEmpty${slotIdx}`).classList.add("hidden");
+
+        const cleanCap = file.name
+          .replace(/\.[^.]+$/, "")
+          .replace(/[_-]+/g, " ")
+          .replace(/\s{2,}/g, " ")
+          .trim();
+        const capInput = document.getElementById(`illusCaption${slotIdx}`);
+        if (!capInput.value.trim() || capInput.value.startsWith("Dawn Over") || capInput.value.startsWith("The 1924") || capInput.value.startsWith("Ridge Trail")) {
+          if (cleanCap.length >= 2) {
+            capInput.value = cleanCap.slice(0, 42);
+            state.illusCaptions[slotIdx] = capInput.value;
+          }
+        }
+
+        // Automatically turn ON Illustration Mode whenever any illustration is uploaded!
+        setIllustrationMode(true);
+        document.getElementById("blueprintSelect").value = "illustrated";
+        synthesizeFiveModuleKdpSuite();
+        showToast(`Illustration #${slotIdx + 1} Uploaded — Spread & Module 3 Updated!`, "success");
+      }
+
+      // Drag-and-Drop Wiring Helper for Every Dropzone Card
+      function wireDropzoneEvents(dropzoneId, onFileCallback) {
+        const zone = document.getElementById(dropzoneId);
+        if (!zone) return;
+
+        ["dragenter", "dragover"].forEach(evtName => {
+          zone.addEventListener(evtName, e => {
+            e.preventDefault();
+            e.stopPropagation();
+            zone.classList.add("dropzone-active");
+          });
+        });
+
+        ["dragleave", "dragend"].forEach(evtName => {
+          zone.addEventListener(evtName, e => {
+            e.preventDefault();
+            e.stopPropagation();
+            zone.classList.remove("dropzone-active");
+          });
+        });
+
+        zone.addEventListener("drop", async e => {
+          e.preventDefault();
+          e.stopPropagation();
+          zone.classList.remove("dropzone-active");
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (!file) return;
+          try {
+            await onFileCallback(file);
+          } catch (err) {
+            showToast(err.message || "Could not process dropped file.", "error");
+          }
+        });
+      }
+
+      // ===================================================================
+      // DEMO PRESET & CLEAR / NEW CLIENT BOOK RESET
+      // ===================================================================
+      function loadDemoBookPreset(enableIllustrations) {
+        state.isDemoLoaded = true;
+        state.bookTitle = "Echoes of the Red Mesa";
+        state.authorName = "Victoria Vance";
+        state.bookSubtitle = "Where Canyon Silence Hides a Century of Buried Secrets";
+        state.blueprint = enableIllustrations ? "illustrated" : "fiction";
+        state.trimSize = "6 x 9 in (Trade Standard)";
+        state.wordCount = 78450;
+        state.pageCount = 308;
+        state.spineInches = 0.77;
+        state.summaryText =
+          "When archivist Clara Hollis inherits a locked cedar trunk in southern Utah, she uncovers three hand-drawn canyon maps and an unfinished manuscript from 1924. Crossing the crimson mesas to trace her great-grandfather's vanished expedition, Clara must confront long-buried loyalties and decide what truths belong to history—and what truths can reshape her future.";
+        state.manuscriptText =
+          "Some horizons do not wait to be discovered—they wait until you are brave enough to read what was carved into the stone. At dawn the red cliffs caught fire long before warmth reached the valley floor. Clara unfolded the brittle vellum map across the hood of the truck, tracing the ink ridge where three generations of silence had begun. Every contour line matched the canyon rising before her.";
+
+        document.getElementById("bookTitleInput").value = state.bookTitle;
+        document.getElementById("authorNameInput").value = state.authorName;
+        document.getElementById("bookSubtitleInput").value = state.bookSubtitle;
+        document.getElementById("blueprintSelect").value = state.blueprint;
+        document.getElementById("bookSummaryInput").value = state.summaryText;
+
+        const coverCanvas = generateProceduralCoverCanvas(state.bookTitle, state.authorName);
+        state.coverImg = coverCanvas;
+        paintThumbnailCanvas("coverPreviewCanvas", coverCanvas, 160, 224);
+        document.getElementById("coverFileName").textContent = "Demo: Echoes_Red_Mesa_Cover.jpg (Click to upload yours)";
+        document.getElementById("coverMetaInfo").textContent = "800 × 1200 px • Demo Cover Active";
+        const cBadge = document.getElementById("coverStatusBadge");
+        cBadge.textContent = "Demo Cover Active";
+        cBadge.className = "text-[11px] px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 font-medium";
+        extractColorDNAFromImage(coverCanvas);
+
+        document.getElementById("manuscriptFileName").textContent = "Demo: Echoes_of_the_Red_Mesa.docx (Click to upload yours)";
+        const mBadge = document.getElementById("manuscriptStatusBadge");
+        mBadge.textContent = "Demo Manuscript";
+        mBadge.className = "text-[11px] px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 font-medium";
+        document.getElementById("metricWords").textContent = "78,450";
+        document.getElementById("metricPages").textContent = "308 pp";
+        document.getElementById("metricSpine").textContent = "0.77\"";
+
+        const demoCaps = [
+          "Dawn Over the Crimson Butte",
+          "The 1924 Compass & Cedar Archive",
+          "Ridge Trail Across Painted Canyon"
+        ];
+        for (let i = 0; i < 3; i++) {
+          const illCanvas = generateProceduralIllustrationCanvas(i);
+          state.illustrations[i] = illCanvas;
+          state.illusCaptions[i] = demoCaps[i];
+          document.getElementById(`illusCaption${i}`).value = demoCaps[i];
+          paintThumbnailCanvas(`illusPreview${i}`, illCanvas, 240, 240);
+          document.getElementById(`illusEmpty${i}`).classList.add("hidden");
+        }
+
+        setIllustrationMode(Boolean(enableIllustrations));
+        synthesizeFiveModuleKdpSuite();
+      }
+
+      function resetForNewClientBook() {
+        state.isDemoLoaded = false;
+        state.bookTitle = "Your Book Title";
+        state.authorName = "Author Name";
+        state.bookSubtitle = "";
+        state.summaryText = "";
+        state.manuscriptText = "";
+        state.wordCount = 50000;
+        state.pageCount = 196;
+        state.spineInches = 0.49;
+        state.illustrations = [null, null, null];
+
+        document.getElementById("bookTitleInput").value = "";
+        document.getElementById("authorNameInput").value = "";
+        document.getElementById("bookSubtitleInput").value = "";
+        document.getElementById("bookSummaryInput").value = "";
+        document.getElementById("pasteManuscriptTextarea").value = "";
+
+        const placeholderCover = generateProceduralCoverCanvas("UPLOAD COVER", "YOUR AUTHOR");
+        state.coverImg = placeholderCover;
+        paintThumbnailCanvas("coverPreviewCanvas", placeholderCover, 160, 224);
+        document.getElementById("coverFileName").textContent = "Click or Drop Front Book Cover (.JPG, .PNG, .WEBP)";
+        document.getElementById("coverMetaInfo").textContent = "Awaiting client cover upload";
+        const cBadge = document.getElementById("coverStatusBadge");
+        cBadge.textContent = "Ready for Upload";
+        cBadge.className = "text-[11px] px-2.5 py-0.5 rounded-md bg-white/10 text-gray-300 font-medium";
+
+        document.getElementById("manuscriptFileName").textContent = "Click or Drop Manuscript (.DOCX, .PDF, .TXT)";
+        const mBadge = document.getElementById("manuscriptStatusBadge");
+        mBadge.textContent = "Ready for Upload";
+        mBadge.className = "text-[11px] px-2.5 py-0.5 rounded-md bg-white/10 text-gray-300 font-medium";
+
+        for (let i = 0; i < 3; i++) {
+          document.getElementById(`illusPreview${i}`).classList.add("hidden");
+          document.getElementById(`illusEmpty${i}`).classList.remove("hidden");
+          document.getElementById(`illusCaption${i}`).value = "";
+        }
+
+        setIllustrationMode(false);
+        synthesizeFiveModuleKdpSuite();
+        showToast("Cleared! Click or drop your Book Cover, Manuscript & Illustrations.", "info");
+      }
+
+      // ===================================================================
+      // INITIALIZE ALL LISTENERS ON DOM READY
+      // ===================================================================
+      document.addEventListener("DOMContentLoaded", () => {
+        // Prevent accidental browser tab navigation when dropping a file slightly outside a dropzone
+        window.addEventListener("dragover", e => e.preventDefault());
+        window.addEventListener("drop", e => e.preventDefault());
+
+        // 1. NATIVE BOOK COVER FILE INPUT + DRAG-DROP
+        const coverInput = document.getElementById("coverInput");
+        coverInput.addEventListener("change", async e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            await handleCoverFileSelected(file);
+          } catch (err) {
+            showToast("Could not decode Book Cover image — try JPG, PNG, or WEBP.", "error");
+          } finally {
+            e.target.value = ""; // Reset ONLY inside finally block after reading finishes!
+          }
+        });
+        wireDropzoneEvents("coverDropzone", handleCoverFileSelected);
+
+        document.getElementById("removeCoverBtn").addEventListener("click", () => {
+          const placeholder = generateProceduralCoverCanvas(state.bookTitle || "BOOK COVER", state.authorName || "AUTHOR");
+          state.coverImg = placeholder;
+          paintThumbnailCanvas("coverPreviewCanvas", placeholder, 160, 224);
+          document.getElementById("coverFileName").textContent = "Click or Drop Front Book Cover (.JPG, .PNG, .WEBP)";
+          synthesizeFiveModuleKdpSuite();
+          showToast("Cover reset — click the Cover box to upload a new image.", "info");
+        });
+
+        // 2. NATIVE MANUSCRIPT FILE INPUT + DRAG-DROP + PASTE TEXT FALLBACK
+        const manuscriptInput = document.getElementById("manuscriptInput");
+        manuscriptInput.addEventListener("change", async e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            await handleManuscriptFileSelected(file);
+          } catch (err) {
+            showToast(err.message || "Could not parse manuscript — use Paste Manuscript Text below.", "error");
+            document.getElementById("pasteManuscriptDrawer").classList.remove("hidden");
+          } finally {
+            e.target.value = "";
+          }
+        });
+        wireDropzoneEvents("manuscriptDropzone", handleManuscriptFileSelected);
+
+        document.getElementById("togglePasteManuscriptBtn").addEventListener("click", () => {
+          document.getElementById("pasteManuscriptDrawer").classList.toggle("hidden");
+        });
+
+        document.getElementById("applyPastedManuscriptBtn").addEventListener("click", () => {
+          const txt = document.getElementById("pasteManuscriptTextarea").value.trim();
+          if (!txt) {
+            showToast("Paste manuscript text into the box first.", "info");
+            return;
+          }
+          applyExtractedManuscriptText(txt, "Pasted Manuscript Text");
+          synthesizeFiveModuleKdpSuite();
+          showToast(`Pasted Manuscript Applied (${state.wordCount.toLocaleString()} words) — All 5 Modules Updated!`, "success");
+        });
+
+        // 3. NATIVE SUMMARY FILE INPUT & LIVE TEXTAREA
+        document.getElementById("summaryFileInput").addEventListener("change", async e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            await handleSummaryFileSelected(file);
+          } catch (err) {
+            showToast("Could not read summary .TXT file.", "error");
+          } finally {
+            e.target.value = "";
+          }
+        });
+
+        document.getElementById("bookSummaryInput").addEventListener("input", () => {
+          state.isDemoLoaded = false;
+          synthesizeFiveModuleKdpSuite();
+        });
+
+        ["bookTitleInput", "authorNameInput", "bookSubtitleInput", "blueprintSelect", "trimSizeSelect"].forEach(id => {
+          document.getElementById(id).addEventListener("input", () => {
+            state.isDemoLoaded = false;
+            if (id === "blueprintSelect") {
+              const val = document.getElementById("blueprintSelect").value;
+              if (val === "illustrated" && !state.isIllustrated) setIllustrationMode(true);
+            }
+            synthesizeFiveModuleKdpSuite();
+          });
+        });
+
+        // 4. NATIVE 3 MANUSCRIPT ILLUSTRATIONS INPUTS + DRAG-DROP + AUTO-TOGGLE
+        document.getElementById("illustrationToggleBtn").addEventListener("click", () => {
+          const next = !state.isIllustrated;
+          setIllustrationMode(next);
+          if (next) document.getElementById("blueprintSelect").value = "illustrated";
+          synthesizeFiveModuleKdpSuite();
+        });
+
+        document.getElementById("clearIllustrationsBtn").addEventListener("click", () => {
+          state.illustrations = [null, null, null];
+          for (let i = 0; i < 3; i++) {
+            document.getElementById(`illusPreview${i}`).classList.add("hidden");
+            document.getElementById(`illusEmpty${i}`).classList.remove("hidden");
+            document.getElementById(`illusCaption${i}`).value = "";
+          }
+          setIllustrationMode(false);
+          synthesizeFiveModuleKdpSuite();
+          showToast("Cleared 3 Illustration slots.", "info");
+        });
+
+        for (let idx = 0; idx < 3; idx++) {
+          const inp = document.getElementById(`illusInput${idx}`);
+          inp.addEventListener("change", async e => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            try {
+              await handleIllustrationFileSelected(idx, file);
+            } catch (err) {
+              showToast(`Could not decode Illustration #${idx + 1}.`, "error");
+            } finally {
+              e.target.value = "";
+            }
+          });
+          wireDropzoneEvents(`illusDrop${idx}`, file => handleIllustrationFileSelected(idx, file));
+
+          document.getElementById(`illusCaption${idx}`).addEventListener("input", () => {
+            synthesizeFiveModuleKdpSuite();
+          });
+        }
+
+        // 5. GOLDEN 2% ART DIRECTION THEME CARDS
+        document.querySelectorAll(".theme-card").forEach(card => {
+          card.addEventListener("click", () => {
+            state.theme = card.dataset.theme;
+            document.querySelectorAll(".theme-card").forEach(c => {
+              c.className = "theme-card text-left px-3.5 py-2.5 rounded-xl border border-white/10 bg-black/40 hover:border-white/30 transition flex items-center justify-between";
+              const pill = c.querySelector("span");
+              if (pill) pill.remove();
+            });
+            card.className = "theme-card text-left px-3.5 py-2.5 rounded-xl border border-redrockBright bg-redrockBright/15 transition flex items-center justify-between";
+            const badge = document.createElement("span");
+            badge.className = "text-[10px] px-2 py-0.5 rounded bg-redrockBright text-white font-bold";
+            badge.textContent = "Active";
+            card.appendChild(badge);
+            renderAllAPlusCanvases();
+          });
+        });
+
+        // VIEW SWITCHER TABS & QUICK PER-IMAGE JPEG DOWNLOAD BUTTONS
+        const tabSim = document.getElementById("tabAmazonSim");
+        const tabInsp = document.getElementById("tabInspector");
+        const viewSim = document.getElementById("viewAmazonSim");
+        const viewInsp = document.getElementById("viewInspector");
+
+        tabSim.addEventListener("click", () => {
+          viewSim.classList.remove("hidden");
+          viewInsp.classList.add("hidden");
+          tabSim.className = "px-3.5 py-2 rounded-lg text-xs font-bold bg-redrockBright text-white shadow transition";
+          tabInsp.className = "px-3.5 py-2 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition";
+        });
+
+        tabInsp.addEventListener("click", () => {
+          viewInsp.classList.remove("hidden");
+          viewSim.classList.add("hidden");
+          tabInsp.className = "px-3.5 py-2 rounded-lg text-xs font-bold bg-redrockBright text-white shadow transition";
+          tabSim.className = "px-3.5 py-2 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition";
+          renderInspectorCards();
+        });
+
+        document.querySelectorAll(".quick-dl-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            downloadSingleCanvasJpeg(btn.dataset.dlCanvas, btn.dataset.dlName);
+          });
+        });
+
+        // TOP & MAIN EXPORT / DEMO / RESET BUTTONS
+        document.getElementById("generateSuiteBtn").addEventListener("click", () => {
+          synthesizeFiveModuleKdpSuite();
+          showToast("All 5 KDP Modules (7 Retina JPEGs) synthesized & refreshed!", "success");
+        });
+        document.getElementById("clearNewBookBtn").addEventListener("click", resetForNewClientBook);
+        document.getElementById("loadDemoBtn").addEventListener("click", () => {
+          loadDemoBookPreset(!state.isIllustrated);
+          showToast(`Demo Book Loaded (Illustration Mode: ${state.isIllustrated ? "ON" : "OFF"})`, "info");
+        });
+        document.getElementById("exportZipTopBtn").addEventListener("click", exportCompleteZipPackage);
+        document.getElementById("exportZipMainBtn").addEventListener("click", exportCompleteZipPackage);
+        document.getElementById("downloadPdfOnlyBtn").addEventListener("click", exportPdfShowcaseOnly);
+
+        bindLiveCopyEditorEvents();
+
+        // Boot Studio Cleanly with Initial Demo Suite Ready to Replace on First Upload
+        loadDemoBookPreset(false);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => renderAllAPlusCanvases()).catch(() => {});
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Red Rock Studio",
+  "description": "Red Rock Studio — Unified 4-tab Publishing Cover Studio, Mixam & Lulu Print Calculator, Cover Template Studio, and Amazon A+ Content Creation Tool with animated splash screen.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
